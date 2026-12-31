@@ -1,0 +1,522 @@
+/* ==========================================================================
+   Estem Dental Clinic — Interactive Script (v3.0 Brandbook Edition)
+   Adaptive Header, Live Astana Open Status, Procedure Tabs, Draggable BA,
+   Quiz, Kinescope Facades, Lazy Map, Accessible Dialogs & amoCRM
+   ========================================================================== */
+(() => {
+  'use strict';
+
+  const ANALYTICS_YM_ID = 104660935;
+  const LEAD_ENDPOINT = '/amocrm/send_lead.php';
+
+  /* ---------- 1. UTM Persistence ---------- */
+  const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const found = {};
+    let hasAny = false;
+    UTM_KEYS.forEach((k) => { const v = params.get(k); if (v) { found[k] = v; hasAny = true; } });
+    if (hasAny) localStorage.setItem('estem_utm', JSON.stringify(found));
+  } catch (_) {}
+  function getUTMs() {
+    try { return JSON.parse(localStorage.getItem('estem_utm') || '{}'); } catch (_) { return {}; }
+  }
+
+  /* ---------- 2. Unified Analytics (GTM + YM + Phone/WA) ---------- */
+  function trackEvent(eventName, details = {}) {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...details });
+    if (typeof window.ym === 'function') {
+      try { window.ym(ANALYTICS_YM_ID, 'reachGoal', eventName, details); } catch (_) {}
+    }
+  }
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    const href = link.getAttribute('href') || '';
+    if (href.startsWith('tel:')) trackEvent('phone_click', { phone: href.replace('tel:', '') });
+    else if (href.includes('wa.me/')) trackEvent('whatsapp_click', { location: link.dataset.track || 'site' });
+  });
+
+  /* ---------- 3. Live Astana Open Status (Brandbook p.26: 10:00–20:00 daily) ---------- */
+  const statusTextEl = document.getElementById('liveStatusText');
+  const statusSubEl = document.getElementById('liveStatusSub');
+  const statusDotEl = document.getElementById('liveStatusDot');
+  if (statusTextEl && statusSubEl) {
+    try {
+      const now = new Date();
+      const astanaHour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Almaty', hour: '2-digit', hour12: false }).format(now));
+      const isOpen = astanaHour >= 10 && astanaHour < 20;
+      statusTextEl.textContent = isOpen ? 'Сейчас открыто' : 'Принимаем заявки 24/7';
+      statusSubEl.textContent = isOpen ? 'сегодня до 20:00 · без выходных' : 'клиника откроется в 10:00';
+      if (statusDotEl) statusDotEl.style.background = isOpen ? '#4ADE80' : '#A9D2D3';
+    } catch (_) {}
+  }
+
+  /* ---------- 4. Adaptive Transparent -> Solid Cream Header on Scroll ---------- */
+  const header = document.getElementById('siteHeader');
+  function syncHeaderScroll() {
+    if (!header) return;
+    header.classList.toggle('is-scrolled', window.scrollY > 48);
+  }
+  window.addEventListener('scroll', syncHeaderScroll, { passive: true });
+  syncHeaderScroll();
+
+  /* ---------- 5. Accessible Live Announcer ---------- */
+  const announcer = document.createElement('div');
+  announcer.setAttribute('aria-live', 'polite');
+  announcer.setAttribute('aria-atomic', 'true');
+  announcer.className = 'visually-hidden';
+  document.body.appendChild(announcer);
+  function announce(msg) {
+    announcer.textContent = '';
+    setTimeout(() => { announcer.textContent = msg; }, 50);
+  }
+
+  /* ---------- 6. Services Mega-Menu (Click + Keyboard + Hover, Zero Conflict) ---------- */
+  const megaTrigger = document.getElementById('servicesMenuBtn');
+  const megaMenu = document.getElementById('servicesMegaMenu');
+  let megaCloseTimer = null;
+  let megaHoverOpenedAt = 0;
+
+  function setMegaOpen(open) {
+    if (!megaTrigger || !megaMenu) return;
+    megaTrigger.setAttribute('aria-expanded', String(open));
+    megaMenu.hidden = !open;
+    header?.classList.toggle('is-menu-open', open);
+  }
+
+  if (megaTrigger && megaMenu) {
+    megaTrigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = megaTrigger.getAttribute('aria-expanded') === 'true';
+      if (isOpen && Date.now() - megaHoverOpenedAt < 400) return;
+      setMegaOpen(!isOpen);
+    });
+    const isFine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    megaTrigger.addEventListener('mouseenter', () => {
+      if (!isFine.matches) return;
+      clearTimeout(megaCloseTimer);
+      if (megaMenu.hidden) megaHoverOpenedAt = Date.now();
+      setMegaOpen(true);
+    });
+    megaTrigger.addEventListener('mouseleave', () => {
+      if (!isFine.matches) return;
+      megaCloseTimer = setTimeout(() => setMegaOpen(false), 180);
+    });
+    megaMenu.addEventListener('mouseenter', () => clearTimeout(megaCloseTimer));
+    megaMenu.addEventListener('mouseleave', () => {
+      if (!isFine.matches) return;
+      megaCloseTimer = setTimeout(() => setMegaOpen(false), 180);
+    });
+    document.addEventListener('click', (e) => {
+      if (!megaMenu.hidden && !megaMenu.contains(e.target) && !megaTrigger.contains(e.target)) setMegaOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !megaMenu.hidden) { setMegaOpen(false); megaTrigger.focus(); }
+    });
+  }
+
+  /* ---------- 7. Mobile Drawer (100% Opaque + inert) ---------- */
+  const burgerBtn = document.getElementById('burgerBtn');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+  const mainEl = document.getElementById('main-content');
+  const footerEl = document.getElementById('siteFooter');
+
+  function setDrawerOpen(open) {
+    if (!mobileDrawer || !burgerBtn) return;
+    mobileDrawer.hidden = !open;
+    burgerBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (mainEl) mainEl.inert = open;
+    if (footerEl) footerEl.inert = open;
+    if (open) drawerCloseBtn?.focus(); else burgerBtn.focus();
+  }
+  burgerBtn?.addEventListener('click', () => setDrawerOpen(true));
+  drawerCloseBtn?.addEventListener('click', () => setDrawerOpen(false));
+  mobileDrawer?.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) setDrawerOpen(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.hidden) setDrawerOpen(false); });
+
+  /* ---------- 8. Interactive Procedure & Price Tabs (Fave Clinic Pattern) ---------- */
+  const procTabs = Array.from(document.querySelectorAll('.proc-tab'));
+  const procPanels = Array.from(document.querySelectorAll('.proc-panel'));
+
+  function selectProcTab(tab) {
+    const targetId = tab.getAttribute('aria-controls');
+    procTabs.forEach((t) => {
+      const active = t === tab;
+      t.setAttribute('aria-selected', String(active));
+      t.tabIndex = active ? 0 : -1;
+    });
+    procPanels.forEach((p) => { p.hidden = p.id !== targetId; });
+  }
+
+  procTabs.forEach((tab, idx) => {
+    tab.addEventListener('click', () => selectProcTab(tab));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { const next = procTabs[(idx + 1) % procTabs.length]; selectProcTab(next); next.focus(); }
+      if (e.key === 'ArrowLeft') { const prev = procTabs[(idx - 1 + procTabs.length) % procTabs.length]; selectProcTab(prev); prev.focus(); }
+    });
+  });
+
+  // Allow quick-tag pills, mega-menu, drawer & footer links to jump straight to a procedure tab
+  document.querySelectorAll('[data-jump-tab]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const targetTab = document.getElementById(link.dataset.jumpTab);
+      if (targetTab) selectProcTab(targetTab);
+      if (typeof setMegaOpen === 'function') setMegaOpen(false);
+      if (mobileDrawer && !mobileDrawer.hidden && typeof setDrawerOpen === 'function') setDrawerOpen(false);
+    });
+  });
+
+  // Expand / collapse all 8 real doctors on homepage
+  const extraDoctorCards = Array.from(document.querySelectorAll('.doctor-card--extra'));
+  const toggleAllDoctorsBtn = document.getElementById('toggleAllDoctorsBtn');
+  let allDoctorsVisible = false;
+
+  function setAllDoctorsVisible(show) {
+    allDoctorsVisible = show;
+    extraDoctorCards.forEach((card) => { card.hidden = !show; });
+    if (toggleAllDoctorsBtn) {
+      toggleAllDoctorsBtn.setAttribute('aria-expanded', String(show));
+      toggleAllDoctorsBtn.textContent = show ? 'Свернуть список врачей ↑' : 'Показать всех 8 врачей ↓';
+    }
+  }
+
+  toggleAllDoctorsBtn?.addEventListener('click', () => setAllDoctorsVisible(!allDoctorsVisible));
+  document.querySelectorAll('[data-show-all-doctors]').forEach((link) => {
+    link.addEventListener('click', () => {
+      setAllDoctorsVisible(true);
+      if (mobileDrawer && !mobileDrawer.hidden && typeof setDrawerOpen === 'function') setDrawerOpen(false);
+    });
+  });
+
+  /* ---------- 9. Interactive Draggable Before/After Spotlight ---------- */
+  const baViewport = document.getElementById('baViewport');
+  const baRange = document.getElementById('baRange');
+  const baBefore = document.getElementById('baBefore');
+  const baAfter = document.getElementById('baAfter');
+  const baTitle = document.getElementById('baTitle');
+  const baDesc = document.getElementById('baDesc');
+  const baTabs = Array.from(document.querySelectorAll('.ba-tab'));
+
+  const BA_CASES = [
+    {
+      before: '/img/hero/case1-before.webp',
+      after: '/img/hero/case1-after.webp',
+      title: 'Керамические виниры E-max · Закрытие промежутков',
+      desc: 'Полное восстановление эстетики передней группы зубов и естественной прозрачности эмали за 2 визита без боли и лишней обточки.',
+    },
+    {
+      before: '/img/hero/case2-before.webp',
+      after: '/img/hero/case2-after.webp',
+      title: 'Комплексное преображение улыбки · Bleach-эффект',
+      desc: 'Коррекция формы, цвета и выравнивание линии улыбки тонкими цельнокерамическими винирами со сроком службы до 25 лет.',
+    },
+  ];
+
+  function setBaPos(val) {
+    if (!baViewport || !baRange) return;
+    const clamped = Math.max(8, Math.min(92, Number(val)));
+    baViewport.style.setProperty('--ba-pos', `${clamped}%`);
+    baRange.value = String(Math.round(clamped));
+  }
+  baRange?.addEventListener('input', () => setBaPos(baRange.value));
+
+  baTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const item = BA_CASES[Number(tab.dataset.baCase || 0)];
+      if (!item || !baBefore || !baAfter) return;
+      baBefore.src = item.before;
+      baAfter.src = item.after;
+      if (baTitle) baTitle.textContent = item.title;
+      if (baDesc) baDesc.textContent = item.desc;
+      baTabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+      setBaPos(50);
+    });
+  });
+
+  /* ---------- 10. Horizontal Track Controls ---------- */
+  document.querySelectorAll('[data-scroll-track]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const track = document.getElementById(btn.dataset.scrollTrack);
+      track?.scrollBy({ left: Number(btn.dataset.dir || 1) * 360, behavior: 'smooth' });
+    });
+  });
+
+  /* ---------- 11. Works Filter + Lightbox <dialog> ---------- */
+  const filterBtns = Array.from(document.querySelectorAll('.filter-pill'));
+  const workCards = Array.from(document.querySelectorAll('.work-card'));
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.filter;
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      workCards.forEach((card) => { card.hidden = !(cat === 'all' || card.dataset.category === cat); });
+    });
+  });
+
+  const lightboxDialog = document.getElementById('lightboxDialog');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxDesc = document.getElementById('lightboxDesc');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+  const lightboxBookBtn = document.getElementById('lightboxBookBtn');
+  let activeLightboxIdx = 0;
+
+  function renderLightbox(idx) {
+    const visible = workCards.filter((c) => !c.hidden);
+    if (!visible.length) return;
+    activeLightboxIdx = (idx + visible.length) % visible.length;
+    const card = visible[activeLightboxIdx];
+    const img = card.querySelector('img');
+    if (lightboxImg && img) { lightboxImg.src = img.src; lightboxImg.alt = img.alt; }
+    const title = card.dataset.title || '';
+    if (lightboxTitle) lightboxTitle.textContent = title;
+    if (lightboxDesc) lightboxDesc.textContent = card.dataset.desc || '';
+    if (lightboxCounter) lightboxCounter.textContent = `${activeLightboxIdx + 1} / ${visible.length}`;
+    if (lightboxBookBtn) lightboxBookBtn.dataset.context = `Кейс: ${title}`;
+  }
+
+  workCards.forEach((card) => {
+    card.querySelector('.work-media-btn')?.addEventListener('click', () => {
+      const visible = workCards.filter((c) => !c.hidden);
+      renderLightbox(Math.max(0, visible.indexOf(card)));
+      lightboxDialog?.showModal();
+    });
+  });
+  document.getElementById('lightboxPrev')?.addEventListener('click', () => renderLightbox(activeLightboxIdx - 1));
+  document.getElementById('lightboxNext')?.addEventListener('click', () => renderLightbox(activeLightboxIdx + 1));
+  lightboxDialog?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') renderLightbox(activeLightboxIdx - 1);
+    if (e.key === 'ArrowRight') renderLightbox(activeLightboxIdx + 1);
+  });
+
+  /* ---------- 12. Click-to-Play Kinescope Video Dialog ---------- */
+  const videoDialog = document.getElementById('videoDialog');
+  const videoContainer = document.getElementById('videoPlayerContainer');
+  const videoDialogTitle = document.getElementById('videoDialogTitle');
+  document.querySelectorAll('.video-facade, [data-open-video]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const embedUrl = btn.dataset.embed || btn.dataset.openVideo;
+      const title = btn.dataset.videoTitle || 'Видеоотзыв пациента Estem Clinic';
+      if (!embedUrl || !videoDialog || !videoContainer) return;
+      if (videoDialogTitle) videoDialogTitle.textContent = title;
+      videoContainer.innerHTML = '';
+      const iframe = document.createElement('iframe');
+      iframe.src = embedUrl;
+      iframe.title = title;
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media';
+      iframe.allowFullscreen = true;
+      videoContainer.appendChild(iframe);
+      videoDialog.showModal();
+      trackEvent('video_review_open', { title });
+    });
+  });
+  videoDialog?.addEventListener('close', () => { if (videoContainer) videoContainer.innerHTML = ''; });
+
+  /* ---------- 13. Lazy Map Facade ---------- */
+  document.getElementById('loadMapBtn')?.addEventListener('click', () => {
+    const mapBox = document.getElementById('mapBox');
+    if (!mapBox) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = 'https://www.openstreetmap.org/export/embed.html?bbox=71.4545%2C51.1245%2C71.4685%2C51.1320&layer=mapnik&marker=51.128252%2C71.461367';
+    iframe.title = 'Карта проезда: Estem Dental Clinic, Астана, пр. Ракымжан Кошкарбаев, 2';
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    mapBox.innerHTML = '';
+    mapBox.appendChild(iframe);
+    announce('Интерактивная карта клиники Estem загружена');
+  });
+
+  /* ---------- 14. Native <dialog> Close & Booking Modal ---------- */
+  document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
+    btn.addEventListener('click', () => btn.closest('dialog')?.close());
+  });
+  document.querySelectorAll('dialog.estem-dialog').forEach((dlg) => {
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  });
+
+  const bookingDialog = document.getElementById('appointmentDialog');
+  const bookingContextTag = document.getElementById('bookingContextTag');
+  const bookingServiceInput = document.getElementById('bookingService');
+  document.querySelectorAll('[data-open-booking]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (!bookingDialog) return;
+      if (lightboxDialog?.open) lightboxDialog.close();
+      if (mobileDrawer && !mobileDrawer.hidden) setDrawerOpen(false);
+      const ctx = btn.dataset.context || '';
+      if (bookingContextTag && bookingServiceInput) {
+        bookingContextTag.hidden = !ctx;
+        bookingContextTag.textContent = ctx;
+        bookingServiceInput.value = ctx || 'Бесплатная консультация';
+      }
+      const st = bookingDialog.querySelector('.form-status');
+      if (st) st.hidden = true;
+      bookingDialog.showModal();
+    });
+  });
+
+  /* ---------- 15. Phone Mask & Accessible Validation ---------- */
+  function formatKzPhone(raw) {
+    let digits = raw.replace(/\D/g, '');
+    if (digits.startsWith('8') && digits.length >= 11) digits = '7' + digits.slice(1);
+    if (digits.startsWith('7')) digits = digits.slice(1);
+    digits = digits.slice(0, 10);
+    if (!digits.length) return '';
+    let out = '+7';
+    if (digits.length > 0) out += ' (' + digits.slice(0, 3);
+    if (digits.length >= 3) out += ') ' + digits.slice(3, 6);
+    if (digits.length >= 6) out += '-' + digits.slice(6, 8);
+    if (digits.length >= 8) out += '-' + digits.slice(8, 10);
+    return out;
+  }
+  function isPhoneValid(val) { const d = val.replace(/\D/g, ''); return d.length === 11 && d.startsWith('7'); }
+
+  document.querySelectorAll('input[type="tel"]').forEach((input) => {
+    input.addEventListener('input', () => {
+      input.value = formatKzPhone(input.value);
+      if (isPhoneValid(input.value)) {
+        input.setCustomValidity('');
+        input.classList.remove('is-invalid');
+        input.setAttribute('aria-invalid', 'false');
+      }
+    });
+    input.addEventListener('blur', () => {
+      if (!input.value.trim()) return;
+      const ok = isPhoneValid(input.value);
+      input.setCustomValidity(ok ? '' : 'Введите номер полностью в формате +7 (7XX) XXX-XX-XX');
+      input.classList.toggle('is-invalid', !ok);
+      input.setAttribute('aria-invalid', String(!ok));
+    });
+  });
+
+  /* ---------- 16. Interactive 5-Step Quiz ---------- */
+  const quizSteps = Array.from(document.querySelectorAll('.quiz-step'));
+  const quizProgress = document.getElementById('quizProgress');
+  const quizStepNum = document.getElementById('quizStepNum');
+  const quizPrevBtn = document.getElementById('quizPrevBtn');
+  const quizNextBtn = document.getElementById('quizNextBtn');
+  const quizSubmitBtn = document.getElementById('quizSubmitBtn');
+  let quizCurrent = 0;
+
+  function renderQuizStep(idx, moveFocus = false) {
+    if (!quizSteps.length) return;
+    quizCurrent = Math.max(0, Math.min(idx, quizSteps.length - 1));
+    quizSteps.forEach((step, i) => { step.hidden = i !== quizCurrent; });
+    if (quizProgress) {
+      quizProgress.value = quizCurrent + 1;
+      quizProgress.setAttribute('aria-valuenow', String(quizCurrent + 1));
+    }
+    if (quizStepNum) quizStepNum.textContent = String(quizCurrent + 1);
+    if (quizPrevBtn) quizPrevBtn.hidden = quizCurrent === 0;
+    const isLast = quizCurrent === quizSteps.length - 1;
+    if (quizNextBtn) quizNextBtn.hidden = isLast;
+    if (quizSubmitBtn) quizSubmitBtn.hidden = !isLast;
+    if (moveFocus) quizSteps[quizCurrent].querySelector('legend')?.focus();
+  }
+
+  quizSteps.forEach((step, idx) => {
+    if (idx < quizSteps.length - 1) {
+      step.querySelectorAll('input[type="radio"]').forEach((r) => {
+        r.addEventListener('change', () => setTimeout(() => renderQuizStep(idx + 1, true), 200));
+      });
+    }
+  });
+  quizPrevBtn?.addEventListener('click', () => renderQuizStep(quizCurrent - 1, true));
+  quizNextBtn?.addEventListener('click', () => {
+    const active = quizSteps[quizCurrent];
+    if (!active.querySelector('input[type="radio"]:checked')) {
+      announce('Выберите вариант ответа');
+      active.querySelector('input[type="radio"]')?.focus();
+      return;
+    }
+    renderQuizStep(quizCurrent + 1, true);
+  });
+
+  /* ---------- 17. Unified Lead Submission ---------- */
+  document.querySelectorAll('.lead-form').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const hp = form.querySelector('input[name="website_url"]');
+      if (hp && hp.value.trim()) return;
+      const tel = form.querySelector('input[type="tel"]');
+      if (tel && !isPhoneValid(tel.value)) {
+        tel.setCustomValidity('Введите номер полностью в формате +7 (7XX) XXX-XX-XX');
+        tel.classList.add('is-invalid');
+        tel.setAttribute('aria-invalid', 'true');
+        tel.focus();
+        return;
+      }
+      const consent = form.querySelector('input[type="checkbox"][required]');
+      if (consent && !consent.checked) {
+        consent.classList.add('is-invalid');
+        consent.setAttribute('aria-invalid', 'true');
+        consent.focus();
+        return;
+      }
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const statusBox = form.querySelector('.form-status');
+      const orig = submitBtn ? submitBtn.textContent : '';
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Отправляем...'; }
+
+      const fd = new FormData(form);
+      const payload = {
+        name: (fd.get('name') || '').toString().trim() || 'Заявка с сайта',
+        phone: (fd.get('phone') || '').toString().trim(),
+        source: form.dataset.source || 'Главная страница (v3)',
+        service: (fd.get('service') || 'Консультация').toString().trim(),
+        quiz_answers: [fd.get('q1'), fd.get('q2'), fd.get('q3'), fd.get('q4')].filter(Boolean).join(' | '),
+        lang: 'Русский (RU)',
+        page_url: window.location.href,
+        ...getUTMs(),
+      };
+
+      try {
+        if (window.location.hostname.endsWith('estem.kz')) {
+          const res = await fetch(LEAD_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+        } else {
+          await new Promise((r) => setTimeout(r, 320));
+        }
+        trackEvent('lead_submit', { form_source: payload.source, service: payload.service });
+        if (statusBox) {
+          statusBox.className = 'form-status form-status--success';
+          statusBox.textContent = 'Спасибо! Заявка принята. Координатор Estem свяжется с вами в течение 10 минут.';
+          statusBox.hidden = false;
+        }
+        form.reset();
+      } catch (_) {
+        if (statusBox) {
+          statusBox.className = 'form-status form-status--error';
+          statusBox.textContent = 'Не удалось отправить заявку. Позвоните нам: +7 778 638 06 64 или напишите в WhatsApp.';
+          statusBox.hidden = false;
+        }
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = orig; }
+      }
+    });
+  });
+
+  /* ---------- 18. Cookie Notice (revealed after leaving Hero so CTAs stay 100% clear) ---------- */
+  const cookieBar = document.getElementById('cookieBar');
+  try {
+    if (cookieBar && !localStorage.getItem('estem_cookie_ok')) {
+      const revealCookieOnScroll = () => {
+        if (window.scrollY > 140 && !localStorage.getItem('estem_cookie_ok')) {
+          cookieBar.hidden = false;
+          window.removeEventListener('scroll', revealCookieOnScroll);
+        }
+      };
+      window.addEventListener('scroll', revealCookieOnScroll, { passive: true });
+    }
+    document.getElementById('cookieAcceptBtn')?.addEventListener('click', () => {
+      localStorage.setItem('estem_cookie_ok', '1');
+      cookieBar.hidden = true;
+    });
+  } catch (_) {}
+})();
