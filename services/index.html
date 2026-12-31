@@ -28,7 +28,7 @@
   <meta name="twitter:image" content="https://estem.kz/img/hero/hero-editorial-desktop.webp">
   <link rel="preload" href="/fonts/tt-hoves-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/tt-hoves-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=4.4">
+  <link rel="stylesheet" href="/css/styles.css?v=4.5">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -124,40 +124,101 @@
   </header>
 
   <div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Меню навигации" hidden>
-    <div class="mobile-drawer-head">
+    <div class="mobile-drawer-head" data-drawer-stagger="1">
       <a href="/" class="header-brand" style="align-items: flex-start;">
         <span class="brand-lockup">
           <img src="/img/brand/clover-tiffany.webp" alt="" aria-hidden="true" class="brand-clover" width="360" height="360">
           <span class="brand-word">estem</span>
         </span>
       </a>
-      <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Закрыть меню">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <nav class="mobile-nav-list" aria-label="Мобильная навигация">
-      <details class="mobile-services-details" open>
-        <summary>Услуги <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
-        <div class="mobile-sublinks">
-          <a href="/veneers/">Виниры и виниринг</a>
-          <a href="/implants/">Хирургия и Имплантация</a>
-          <a href="/orthodontics/">Ортодонтия</a>
-          <a href="/therapy/">Терапия под микроскопом</a>
-          <a href="/orthopedics/">Протезирование</a>
-          <a href="/gnathology/">Гнатология (ВНЧС)</a>
-          <a href="/aesthetic/">Гигиена и ZOOM 4</a>
+      <div class="mobile-drawer-head-right">
+        <div class="drawer-lang" aria-label="Выбор языка">
+          <span class="is-active" aria-current="page">RU</span><a href="/kz/services/" lang="kk" hreflang="kk">KZ</a>
         </div>
-      </details>
-      <a href="/services/" class="mobile-nav-link">Цены и услуги</a>
-      <a href="/doctors/" class="mobile-nav-link">Врачи (8)</a>
-      <a href="/about/" class="mobile-nav-link">О клинике</a>
-      <a href="/contacts/" class="mobile-nav-link">Контакты</a>
+        <button type="button" class="drawer-close" id="drawerCloseBtn" aria-label="Закрыть меню">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div data-drawer-stagger="2">
+      <div class="drawer-section-head">
+        <span class="drawer-eyebrow">Направления</span>
+        <a href="/services/" class="drawer-all-link">Все 65 цен →</a>
+      </div>
+      <div class="drawer-bento" aria-label="Направления лечения">
+        <a href="/veneers/" class="drawer-tile">
+          <div class="drawer-tile-top"><span class="drawer-tile-name">Виниры</span><span class="drawer-tile-arr" aria-hidden="true">↗</span></div>
+          <span class="drawer-tile-price">от 39 000 ₸</span>
+        </a>
+        <a href="/implants/" class="drawer-tile">
+          <div class="drawer-tile-top"><span class="drawer-tile-name">Имплантация</span><span class="drawer-tile-arr" aria-hidden="true">↗</span></div>
+          <span class="drawer-tile-price">от 150 000 ₸</span>
+        </a>
+        <a href="/therapy/" class="drawer-tile">
+          <div class="drawer-tile-top"><span class="drawer-tile-name">Микроскоп</span><span class="drawer-tile-arr" aria-hidden="true">↗</span></div>
+          <span class="drawer-tile-price">от 25 000 ₸</span>
+        </a>
+        <a href="/orthodontics/" class="drawer-tile">
+          <div class="drawer-tile-top"><span class="drawer-tile-name">Ортодонтия</span><span class="drawer-tile-arr" aria-hidden="true">↗</span></div>
+          <span class="drawer-tile-price">от 120 000 ₸</span>
+        </a>
+        <a href="/orthopedics/" class="drawer-tile">
+          <div class="drawer-tile-top"><span class="drawer-tile-name">Протезирование</span><span class="drawer-tile-arr" aria-hidden="true">↗</span></div>
+          <span class="drawer-tile-price">от 45 000 ₸</span>
+        </a>
+        <a href="/gnathology/" class="drawer-tile">
+          <div class="drawer-tile-top"><span class="drawer-tile-name">Гнатология</span><span class="drawer-tile-arr" aria-hidden="true">↗</span></div>
+          <span class="drawer-tile-price">от 20 000 ₸</span>
+        </a>
+        <a href="/aesthetic/" class="drawer-tile drawer-tile--wide">
+          <span class="drawer-tile-name">Гигиена и отбеливание ZOOM 4</span>
+          <span class="drawer-tile-right"><span class="drawer-tile-price">от 20 000 ₸</span><span class="drawer-tile-arr" aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </div>
+
+    <nav class="drawer-editorial-nav" aria-label="Мобильная навигация" data-drawer-stagger="3">
+      <a href="/doctors/" class="drawer-nav-row">
+        <span class="drawer-nav-left"><span class="drawer-nav-idx">01</span><span class="drawer-nav-label">Наши врачи</span></span>
+        <span class="drawer-nav-meta">
+          <span class="drawer-doc-stack" aria-hidden="true">
+            <img src="/img/doctors/doctor_dauren.webp" alt="" width="26" height="26" loading="lazy">
+            <img src="/img/doctors/doctor_sabina.webp" alt="" width="26" height="26" loading="lazy">
+            <img src="/img/doctors/doctor_azamat_v2.webp" alt="" width="26" height="26" loading="lazy">
+          </span>
+          <span class="drawer-doc-count">+5</span>
+        </span>
+      </a>
+      <a href="/about/" class="drawer-nav-row">
+        <span class="drawer-nav-left"><span class="drawer-nav-idx">02</span><span class="drawer-nav-label">О клинике</span></span>
+        <span class="drawer-nav-meta"><span class="drawer-nav-pill">5,0 ★ 2ГИС</span></span>
+      </a>
+      <a href="/contacts/" class="drawer-nav-row">
+        <span class="drawer-nav-left"><span class="drawer-nav-idx">03</span><span class="drawer-nav-label">Контакты</span></span>
+        <span class="drawer-nav-meta"><span>Кошкарбаев, 2</span><span aria-hidden="true">↗</span></span>
+      </a>
     </nav>
-    <div class="mobile-drawer-footer">
-      <button type="button" class="btn btn--tiffany btn--block" data-open-booking data-context="Первичная консультация в Estem">Получить консультацию</button>
-      <a href="tel:+77786380664" class="btn btn--outline-light btn--block">Позвонить: +7&nbsp;778&nbsp;638&nbsp;06&nbsp;64</a>
-      <a href="https://wa.me/77758356461?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20Estem" target="_blank" rel="noopener noreferrer" class="btn btn--outline-light btn--block" data-track="mobile_drawer">WhatsApp: +7&nbsp;775&nbsp;835&nbsp;64&nbsp;61</a>
-      <p class="mobile-drawer-meta">Астана, пр. Ракымжан Кошкарбаев, 2 · 10:00–20:00 без выходных</p>
+
+    <div class="drawer-cream-card" data-drawer-stagger="4">
+      <div class="drawer-cream-top">
+        <span class="drawer-cream-status">Открыто до 20:00</span>
+        <span>3D-диагностика бесплатно</span>
+      </div>
+      <button type="button" class="drawer-primary-cta" data-open-booking data-context="Первичная консультация в Estem">
+        <span>Записаться на прием</span>
+        <span class="drawer-primary-cta-ico" aria-hidden="true">↗</span>
+      </button>
+      <div class="drawer-quick-row">
+        <a href="tel:+77786380664" class="drawer-quick-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span>Позвонить</span>
+        </a>
+        <a href="https://wa.me/77758356461?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%B2%20Estem" target="_blank" rel="noopener noreferrer" class="drawer-quick-btn drawer-quick-btn--wa" data-track="mobile_drawer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
     </div>
   </div>
   <main id="main-content" tabindex="-1">
@@ -510,6 +571,6 @@
     <button type="button" class="btn btn--tiffany btn--sm" id="cookieAcceptBtn">Понятно</button>
   </div>
 
-  <script defer src="/js/app.js?v=4.4"></script>
+  <script defer src="/js/app.js?v=4.5"></script>
 </body>
 </html>

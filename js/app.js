@@ -271,21 +271,36 @@
     });
   }
 
-  /* ---------- 7. Mobile Drawer (100% Opaque + inert) ---------- */
+  /* ---------- 7. Mobile Drawer (Animated Luxury Editorial Sheet + inert) ---------- */
   const burgerBtn = document.getElementById('burgerBtn');
   const mobileDrawer = document.getElementById('mobileDrawer');
   const drawerCloseBtn = document.getElementById('drawerCloseBtn');
   const mainEl = document.getElementById('main-content');
   const footerEl = document.getElementById('siteFooter');
+  let drawerCloseTimer = null;
 
   function setDrawerOpen(open) {
     if (!mobileDrawer || !burgerBtn) return;
-    mobileDrawer.hidden = !open;
+    clearTimeout(drawerCloseTimer);
     burgerBtn.setAttribute('aria-expanded', String(open));
     document.body.style.overflow = open ? 'hidden' : '';
     if (mainEl) mainEl.inert = open;
     if (footerEl) footerEl.inert = open;
-    if (open) drawerCloseBtn?.focus(); else burgerBtn.focus();
+    if (open) {
+      mobileDrawer.hidden = false;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => mobileDrawer.classList.add('is-open'));
+      });
+      drawerCloseBtn?.focus();
+    } else {
+      mobileDrawer.classList.remove('is-open');
+      if (reduceMotion) {
+        mobileDrawer.hidden = true;
+      } else {
+        drawerCloseTimer = setTimeout(() => { mobileDrawer.hidden = true; }, 320);
+      }
+      burgerBtn.focus();
+    }
   }
   burgerBtn?.addEventListener('click', () => setDrawerOpen(true));
   drawerCloseBtn?.addEventListener('click', () => setDrawerOpen(false));
