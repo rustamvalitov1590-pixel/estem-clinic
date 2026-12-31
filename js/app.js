@@ -165,12 +165,56 @@
     }, 850);
   }
 
-  /* ---------- 4c. Smooth Back-to-Top Button ---------- */
+  /* ---------- 4c. Floating Back-to-Top & Contact Speed-Dial Dock ---------- */
+  const fabTopBtn = document.querySelector('.fab-top');
+  const fabToggleBtn = document.getElementById('fabToggleBtn');
+  const fabMenu = document.getElementById('fabMenu');
+  const fabWrap = document.getElementById('fabContactWrap');
+
+  function setFabOpen(open) {
+    if (!fabToggleBtn || !fabMenu) return;
+    fabToggleBtn.setAttribute('aria-expanded', String(open));
+    fabMenu.hidden = !open;
+    if (fabTopBtn) fabTopBtn.style.opacity = open ? '0' : '';
+    if (fabTopBtn) fabTopBtn.style.pointerEvents = open ? 'none' : '';
+  }
+
+  function syncFabTopVisibility() {
+    if (!fabTopBtn) return;
+    const show = window.scrollY > 380 && (!fabMenu || fabMenu.hidden);
+    fabTopBtn.classList.toggle('is-visible', show);
+  }
+  if (fabTopBtn) {
+    syncFabTopVisibility();
+    window.addEventListener('scroll', syncFabTopVisibility, { passive: true });
+  }
+
   document.querySelectorAll('[data-scroll-top]').forEach((btn) => {
     btn.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     });
   });
+
+  if (fabToggleBtn && fabMenu) {
+    fabToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = fabMenu.hidden;
+      setFabOpen(willOpen);
+      if (willOpen) trackEvent('fab_contact_open', {});
+    });
+    fabMenu.querySelectorAll('a, button').forEach((item) => {
+      item.addEventListener('click', () => setFabOpen(false));
+    });
+    document.addEventListener('click', (e) => {
+      if (!fabMenu.hidden && fabWrap && !fabWrap.contains(e.target)) setFabOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !fabMenu.hidden) {
+        setFabOpen(false);
+        fabToggleBtn.focus();
+      }
+    });
+  }
 
   /* ---------- 5. Accessible Live Announcer ---------- */
   const announcer = document.createElement('div');
