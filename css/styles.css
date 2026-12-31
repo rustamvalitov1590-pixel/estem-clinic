@@ -378,6 +378,7 @@ ul, ol { padding: 0; list-style: none; }
 
 .pill-nav {
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 6px;
   min-height: 40px;
