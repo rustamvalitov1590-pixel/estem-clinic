@@ -140,7 +140,7 @@ ul, ol { padding: 0; list-style: none; }
 }
 .skip-link:focus { top: 16px; }
 
-.section { padding-block: var(--section-py); position: relative; }
+.section { padding-block: var(--section-py); position: relative; overflow-x: clip; }
 .section--cream { background: var(--estem-cream); }
 .section--white { background: var(--estem-white); }
 .section--ice { background: var(--estem-tiffany-tint); }
@@ -1046,30 +1046,43 @@ ul, ol { padding: 0; list-style: none; }
    4. INTERACTIVE PROCEDURES & TRANSPARENT PRICING (Fave Clinic Section 4!)
    ========================================================================== */
 .proc-tabs {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-block-end: 28px;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 30px;
+  background: var(--estem-white);
+  border: 1px solid var(--line-light);
+  box-shadow: 0 6px 24px rgba(23, 37, 53, 0.05);
+  margin-block-end: 26px;
+  max-width: 100%;
 }
 
 .proc-tab {
-  min-height: 44px;
-  padding: 0 20px;
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 18px;
   border-radius: var(--r-pill);
-  font-size: var(--fs-sm);
+  font-size: 0.88rem;
   font-weight: 500;
-  background: var(--estem-white);
-  border: 1px solid var(--line-light);
-  color: var(--estem-navy);
-  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-secondary);
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
-.proc-tab:hover { border-color: var(--estem-navy); }
+.proc-tab:hover {
+  color: var(--estem-navy);
+  background: rgba(23, 37, 53, 0.05);
+}
 
 .proc-tab[aria-selected="true"] {
   background: var(--estem-navy);
   border-color: var(--estem-navy);
   color: var(--estem-white);
+  box-shadow: 0 4px 12px rgba(23, 37, 53, 0.16);
 }
 
 .proc-panel {
@@ -1384,7 +1397,7 @@ ul, ol { padding: 0; list-style: none; }
   width: 100%;
   max-height: 470px;
   object-fit: cover;
-  object-position: center 14%;
+  object-position: center 4%;
 }
 
 .team-floating-clover {
@@ -1688,24 +1701,276 @@ dialog.estem-dialog::backdrop { background: rgba(23, 37, 53, 0.72); backdrop-fil
   .value-col:nth-child(3) { padding-left: 0; border-top: 1px solid var(--line-light); }
   .value-col:nth-child(4) { border-top: 1px solid var(--line-light); }
 
+  /* Sleek single-row horizontal scroll tabs on tablet & mobile (never ragged multi-row wrap) */
+  .proc-tabs,
+  .filter-pills,
+  .platform-quick-tags {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+    max-width: none;
+    width: auto;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 12px;
+    scroll-padding-inline: var(--gutter);
+    gap: 8px;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .proc-tabs::-webkit-scrollbar,
+  .filter-pills::-webkit-scrollbar,
+  .platform-quick-tags::-webkit-scrollbar { display: none; }
+
+  .proc-tabs { margin-block-end: 14px; }
+  .proc-tab {
+    scroll-snap-align: start;
+    min-height: 40px;
+    padding: 0 16px;
+    font-size: 0.86rem;
+    background: var(--estem-white);
+    border: 1px solid var(--line-light);
+    color: var(--estem-navy);
+  }
+  .filter-pill,
+  .quick-tag {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+
   .team-grid, .reviews-grid, .footer-grid { grid-template-columns: repeat(2, 1fr); }
   .cta-photo { display: none; }
 }
 
 @media (max-width: 640px) {
-  .hero { min-height: 100svh; }
+  :root {
+    --header-h: 64px;
+    --section-py: 56px;
+  }
+
+  /* 1. Airy, Uncluttered Mobile Hero (Fave Clinic editorial calm — portrait breathes in upper half!) */
+  .hero {
+    min-height: 100svh;
+    max-height: 860px;
+    padding-top: calc(var(--header-h) + 10px);
+    padding-bottom: 22px;
+  }
+  .hero-backdrop img {
+    object-position: center 4%;
+  }
   .hero-scrim {
     background:
-      linear-gradient(180deg, rgba(23, 37, 53, 0.56) 0%, rgba(23, 37, 53, 0.24) 30%, rgba(23, 37, 53, 0.78) 58%, rgba(23, 37, 53, 0.95) 100%);
+      linear-gradient(180deg,
+        rgba(23, 37, 53, 0.42) 0%,
+        rgba(23, 37, 53, 0.08) 24%,
+        rgba(23, 37, 53, 0.14) 44%,
+        rgba(23, 37, 53, 0.78) 66%,
+        rgba(23, 37, 53, 0.96) 100%);
   }
-  .hero-top-meta { flex-direction: column; gap: 12px; }
-  .hero-live-status { align-items: flex-start; text-align: left; }
-  .hero-cta-row { flex-direction: column; align-items: stretch; }
-  .hero-cta-row .btn { width: 100%; justify-content: space-between; }
+  .hero-inner { gap: 16px; }
 
-  .values-grid, .team-grid, .reviews-grid, .quiz-options, .footer-grid { grid-template-columns: 1fr; }
-  .value-col { padding: 20px 0 !important; border-right: 0; border-top: 1px solid var(--line-light); }
-  .value-col:first-child { border-top: 0; }
+  /* Single slim horizontal micro-trust row at top */
+  .hero-top-meta {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .hero-rating-link {
+    flex-direction: row;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: var(--r-pill);
+    background: rgba(23, 37, 53, 0.48);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    gap: 0;
+  }
+  .hero-rating-score { gap: 6px; }
+  .hero-rating-num { font-size: 0.92rem; gap: 4px; }
+  .hero-rating-num svg { width: 13px; height: 13px; }
+  .hero-rating-sub { font-size: 0.72rem; line-height: 1.1; white-space: nowrap; }
+  .hero-rating-extra,
+  .hero-descriptor { display: none; }
+
+  .hero-live-status {
+    padding: 7px 12px;
+    border-radius: var(--r-pill);
+    align-items: center;
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .hero-status-line { font-size: 0.74rem; gap: 6px; }
+  .hero-status-hours { display: none; }
+
+  /* Clean, calm bottom editorial stack — zero redundant floating clutter */
+  .hero-bottom { gap: 0; }
+  .hero-copy { width: 100%; }
+  .hero-slogan {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    margin-block-end: 8px;
+  }
+  .hero-slogan img { width: 14px; height: 14px; }
+  .hero-title {
+    font-size: clamp(1.92rem, 8.2vw, 2.38rem);
+    line-height: 1.06;
+    margin-block-end: 10px;
+  }
+  .hero-subtitle {
+    font-size: 0.85rem;
+    line-height: 1.42;
+    margin-block-end: 16px;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .hero-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .hero-cta-row .btn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+    font-size: 0.92rem;
+  }
+  .hero-cta-row .btn--with-circle {
+    justify-content: space-between;
+    padding: 5px 5px 5px 22px;
+  }
+  .hero-cta-row .btn--glass {
+    min-height: 42px;
+    font-size: 0.85rem;
+    background: rgba(23, 37, 53, 0.44);
+  }
+  /* Hide duplicate floating hotspots on small phones (Cases & Video sections live directly below) */
+  .hero-hotspots { display: none; }
+
+  /* 2. Compact Section Headers on Mobile */
+  .section-head {
+    gap: 12px;
+    margin-block-end: 22px;
+  }
+  .section-title { font-size: clamp(1.62rem, 7vw, 2rem); }
+  .section-subtitle { font-size: 0.92rem; }
+  .carousel-controls { display: none; }
+
+  /* 3. Native Touch Horizontal Swipe Carousels across Card Collections */
+  .values-grid,
+  .clinic-strip,
+  .works-grid,
+  .team-grid,
+  .reviews-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 14px;
+    scroll-padding-inline: var(--gutter);
+    gap: 12px;
+    border: 0;
+  }
+  .values-grid::-webkit-scrollbar,
+  .clinic-strip::-webkit-scrollbar,
+  .works-grid::-webkit-scrollbar,
+  .team-grid::-webkit-scrollbar,
+  .reviews-grid::-webkit-scrollbar,
+  .promo-track::-webkit-scrollbar,
+  .video-track::-webkit-scrollbar { display: none; }
+
+  /* Values: sleek horizontal cards on cream */
+  .values-grid {
+    grid-auto-columns: 78vw;
+    margin-block-end: 22px;
+  }
+  .value-col {
+    scroll-snap-align: start;
+    padding: 20px !important;
+    border: 1px solid var(--line-light) !important;
+    border-radius: var(--r-md);
+    background: var(--estem-white);
+  }
+
+  /* Clinic interior photos: horizontal swipe */
+  .clinic-strip { grid-auto-columns: 84vw; }
+  .clinic-photo-card { scroll-snap-align: start; aspect-ratio: 16 / 10.5; }
+  .clinic-photo-badge {
+    left: 12px; right: 12px; bottom: 12px;
+    padding: 8px 12px; font-size: 0.72rem;
+  }
+
+  /* Procedure panel: compact visual + crisp price rows */
+  .proc-panel {
+    padding: 18px 16px;
+    gap: 18px;
+    border-radius: var(--r-md);
+  }
+  .proc-visual {
+    aspect-ratio: 16 / 9;
+    padding: 14px;
+  }
+  .proc-info h3 { font-size: 1.35rem; }
+  .proc-desc { font-size: 0.88rem; margin-block-end: 16px; }
+  .price-row { padding: 11px 0; gap: 12px; align-items: center; }
+  .price-name { font-size: 0.86rem; line-height: 1.35; }
+  .price-val { font-size: 0.9rem; }
+  .proc-actions { flex-direction: column; }
+  .proc-actions .btn { width: 100%; }
+
+  /* Promotions & Video tracks: full-bleed edge-to-edge swipe */
+  .promo-track,
+  .video-track {
+    scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 4px var(--gutter) 14px;
+    scroll-padding-inline: var(--gutter);
+    gap: 12px;
+  }
+  .promo-track { grid-auto-columns: 80vw; }
+  .promo-card { padding: 20px; }
+  .video-track { grid-auto-columns: 64vw; margin-block-end: 24px; }
+
+  /* Before/After spotlight & 10 Works horizontal swipe */
+  .ba-spotlight { padding: 16px; gap: 18px; margin-block-end: 22px; }
+  .ba-case-switcher {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    gap: 6px;
+    margin-block-end: 16px;
+  }
+  .ba-case-switcher::-webkit-scrollbar { display: none; }
+  .ba-tab { flex: 0 0 auto; white-space: nowrap; min-height: 36px; padding: 0 14px; }
+  .works-grid { grid-auto-columns: 72vw; }
+  .work-card { scroll-snap-align: start; }
+
+  /* Team: all 8 doctors effortlessly swipeable in one horizontal rail on mobile */
+  .team-hero-banner { margin-block-end: 18px; }
+  .team-hero-banner img.team-group-img { max-height: 240px; }
+  .team-floating-clover { width: 48px; height: 48px; padding: 8px; right: 14px; bottom: 14px; }
+  #toggleAllDoctorsBtn { display: none; }
+  .team-grid { grid-auto-columns: 74vw; }
+  .doctor-card { scroll-snap-align: start; }
+  .doctor-card--extra { display: flex !important; }
+  .doctor-card--extra[hidden] { display: flex !important; }
+
+  /* 2GIS Reviews horizontal swipe */
+  .reviews-grid { grid-auto-columns: 82vw; }
+  .review-card { scroll-snap-align: start; padding: 18px; }
+
+  /* Quiz & Footer */
+  .quiz-options, .footer-grid { grid-template-columns: 1fr; }
+  .quiz-shell { padding: 20px 16px; }
   .cookie-bar { left: 14px; right: 14px; bottom: 14px; flex-direction: column; align-items: flex-start; }
 }
 

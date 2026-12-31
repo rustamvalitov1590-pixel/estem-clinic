@@ -142,7 +142,7 @@
   const procTabs = Array.from(document.querySelectorAll('.proc-tab'));
   const procPanels = Array.from(document.querySelectorAll('.proc-panel'));
 
-  function selectProcTab(tab) {
+  function selectProcTab(tab, shouldScroll = false) {
     const targetId = tab.getAttribute('aria-controls');
     procTabs.forEach((t) => {
       const active = t === tab;
@@ -150,10 +150,13 @@
       t.tabIndex = active ? 0 : -1;
     });
     procPanels.forEach((p) => { p.hidden = p.id !== targetId; });
+    if (shouldScroll && window.innerWidth <= 1080) {
+      tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
   }
 
   procTabs.forEach((tab, idx) => {
-    tab.addEventListener('click', () => selectProcTab(tab));
+    tab.addEventListener('click', () => selectProcTab(tab, true));
     tab.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') { const next = procTabs[(idx + 1) % procTabs.length]; selectProcTab(next); next.focus(); }
       if (e.key === 'ArrowLeft') { const prev = procTabs[(idx - 1 + procTabs.length) % procTabs.length]; selectProcTab(prev); prev.focus(); }
@@ -170,19 +173,28 @@
     });
   });
 
-  // Expand / collapse all 8 real doctors on homepage
+  // Expand / collapse all 8 real doctors on desktop; always show all 8 in mobile horizontal swipe rail
   const extraDoctorCards = Array.from(document.querySelectorAll('.doctor-card--extra'));
   const toggleAllDoctorsBtn = document.getElementById('toggleAllDoctorsBtn');
+  const mobileMq = window.matchMedia('(max-width: 640px)');
   let allDoctorsVisible = false;
+
+  function syncDoctorsVisibility() {
+    const show = mobileMq.matches || allDoctorsVisible;
+    extraDoctorCards.forEach((card) => { card.hidden = !show; });
+    if (toggleAllDoctorsBtn) {
+      toggleAllDoctorsBtn.setAttribute('aria-expanded', String(allDoctorsVisible));
+      toggleAllDoctorsBtn.textContent = allDoctorsVisible ? 'Свернуть список врачей ↑' : 'Показать всех 8 врачей ↓';
+    }
+  }
 
   function setAllDoctorsVisible(show) {
     allDoctorsVisible = show;
-    extraDoctorCards.forEach((card) => { card.hidden = !show; });
-    if (toggleAllDoctorsBtn) {
-      toggleAllDoctorsBtn.setAttribute('aria-expanded', String(show));
-      toggleAllDoctorsBtn.textContent = show ? 'Свернуть список врачей ↑' : 'Показать всех 8 врачей ↓';
-    }
+    syncDoctorsVisibility();
   }
+
+  syncDoctorsVisibility();
+  mobileMq.addEventListener?.('change', syncDoctorsVisibility);
 
   toggleAllDoctorsBtn?.addEventListener('click', () => setAllDoctorsVisible(!allDoctorsVisible));
   document.querySelectorAll('[data-show-all-doctors]').forEach((link) => {
