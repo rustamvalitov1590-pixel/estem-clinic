@@ -2275,6 +2275,9 @@ dialog.estem-dialog::backdrop { background: rgba(23, 37, 53, 0.72); backdrop-fil
 .hero--service {
   min-height: min(94svh, 860px);
 }
+.hero--service .hero-title {
+  text-shadow: 0 2px 18px rgba(13, 23, 34, 0.42);
+}
 
 .hero-bc-pill {
   display: inline-flex;
@@ -2283,16 +2286,17 @@ dialog.estem-dialog::backdrop { background: rgba(23, 37, 53, 0.72); backdrop-fil
   gap: 7px;
   padding: 8px 14px;
   border-radius: var(--r-pill);
-  background: rgba(23, 37, 53, 0.48);
+  background: rgba(23, 37, 53, 0.56);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.16);
   font-size: var(--fs-xs);
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.8);
 }
-.hero-bc-pill a { color: rgba(255, 255, 255, 0.85); transition: color 0.2s; }
+.hero-bc-pill a { color: rgba(255, 255, 255, 0.9); transition: color 0.2s; }
 .hero-bc-pill a:hover { color: var(--estem-tiffany); }
 .hero-bc-pill span[aria-current="page"] { color: var(--estem-tiffany); font-weight: 500; }
+.hero-bc-mobile { display: none; }
 
 .hero-price-badge {
   display: inline-flex;
@@ -2300,10 +2304,10 @@ dialog.estem-dialog::backdrop { background: rgba(23, 37, 53, 0.72); backdrop-fil
   gap: 8px;
   padding: 8px 15px;
   border-radius: var(--r-pill);
-  background: rgba(23, 37, 53, 0.56);
+  background: rgba(23, 37, 53, 0.62);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(169, 210, 211, 0.42);
+  border: 1px solid rgba(169, 210, 211, 0.44);
   color: var(--estem-white);
   font-size: var(--fs-xs);
   font-weight: 500;
@@ -2328,21 +2332,20 @@ dialog.estem-dialog::backdrop { background: rgba(23, 37, 53, 0.72); backdrop-fil
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 14px;
+  padding: 8px 14px;
   border-radius: var(--r-pill);
-  background: rgba(23, 37, 53, 0.52);
+  background: rgba(23, 37, 53, 0.62);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.16);
   font-size: var(--fs-xs);
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92);
 }
 .service-fact-pill strong {
   color: var(--estem-tiffany);
   font-weight: 500;
 }
 
-/* Desktop-only column counts for service doctor subsets (NEVER overrides mobile swipe rail!) */
 @media (min-width: 1081px) {
   .team-grid--cols-2 { grid-template-columns: repeat(2, minmax(0, 340px)); }
   .team-grid--cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -2353,38 +2356,66 @@ dialog.estem-dialog::backdrop { background: rgba(23, 37, 53, 0.72); backdrop-fil
     min-height: 100svh;
     max-height: 860px;
   }
-  .hero-bc-pill {
-    flex-wrap: nowrap;
-    padding: 6px 11px;
-    font-size: 0.7rem;
-    max-width: 50%;
+  /* Stronger smooth bottom scrim so H1 & text have AAA contrast even over bright windows/chairs */
+  .hero--service .hero-scrim {
+    background:
+      linear-gradient(180deg,
+        rgba(23, 37, 53, 0.46) 0%,
+        rgba(23, 37, 53, 0.08) 22%,
+        rgba(23, 37, 53, 0.16) 36%,
+        rgba(23, 37, 53, 0.72) 52%,
+        rgba(23, 37, 53, 0.93) 68%,
+        rgba(23, 37, 53, 0.98) 100%);
+  }
+  /* Hide redundant eyebrow on mobile so subject/microscope never overlaps text */
+  .hero--service .hero-slogan { display: none; }
+
+  /* Clean single-line "← Услуги" back pill instead of truncated "Терапия под микр..." */
+  .hero-bc-desktop { display: none; }
+  .hero-bc-mobile {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 13px;
+    border-radius: var(--r-pill);
+    background: rgba(23, 37, 53, 0.56);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--estem-white);
     white-space: nowrap;
-    overflow: hidden;
   }
-  .hero-bc-pill span[aria-current="page"] {
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .hero-bc-pill .bc-mid { display: none; }
   .hero-price-badge {
-    padding: 6px 11px;
-    font-size: 0.7rem;
-  }
-  .service-fact-pills {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-block-end: 14px;
-    gap: 6px;
-  }
-  .service-fact-pills::-webkit-scrollbar { display: none; }
-  .service-fact-pill {
-    flex: 0 0 auto;
-    white-space: nowrap;
-    padding: 6px 11px;
+    padding: 7px 12px;
     font-size: 0.74rem;
   }
-  /* Guarantee crisp 74vw swipe cards on service doctor rails (no squishing!) */
+
+  /* 3-column crisp metric strip on mobile: 100% visible, ZERO right-edge cut-off! */
+  .service-fact-pills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-block-end: 14px;
+    overflow: visible;
+  }
+  .service-fact-pill {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    padding: 8px 9px;
+    border-radius: var(--r-sm);
+    font-size: 0.68rem;
+    line-height: 1.22;
+    white-space: normal;
+  }
+  .service-fact-pill strong {
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
   .team-grid.team-grid--cols-2,
   .team-grid.team-grid--cols-3 {
     display: grid;
