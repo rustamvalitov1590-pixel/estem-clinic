@@ -39,7 +39,7 @@
   <link rel="preload" as="image" href="/img/hero/hero-editorial-mobile.webp" media="(max-width: 640px)" fetchpriority="high" type="image/webp">
 
   <!-- Unified Versioned Brandbook Stylesheet -->
-  <link rel="stylesheet" href="/css/styles.css?v=4.1">
+  <link rel="stylesheet" href="/css/styles.css?v=4.2">
 
   <!-- Structured Data: Dentist (KZ) -->
   <script type="application/ld+json">
@@ -269,10 +269,25 @@
           </div>
 
           <div class="hero-hotspots">
-            <a href="#works" class="hotspot-pill">
+            <a href="/kz/doctors/" class="hero-doc-stack-link">
+              <span class="hero-doc-avatars" aria-hidden="true">
+                <img src="/img/doctors/doctor_azamat_v2.webp" alt="" width="72" height="72">
+                <img src="/img/doctors/doctor_ayaulym.webp" alt="" width="72" height="72">
+                <img src="/img/doctors/doctor_akniet.webp" alt="" width="72" height="72">
+                <img src="/img/doctors/doctor_nuraim.webp" alt="" width="72" height="72">
+              </span>
+              <span class="hero-doc-meta">
+                <strong>8 бейінді дәрігер</strong>
+                <span>Команданы көру ↗</span>
+              </span>
+            </a>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <a href="#platform" class="hero-scroll-btn" aria-label="Төмен жылжу">↓</a>
+              <a href="#works" class="hotspot-pill">
               <span class="hotspot-dot" aria-hidden="true"></span>
               <span>Дейін ↔ Кейін нәтижелері ↗</span>
             </a>
+            </div>
             <button type="button" class="hotspot-pill hotspot-pill--video" data-open-video="https://kinescope.io/embed/c1j4pgonbm9S62WaqamRiq?fit=cover" data-video-title="Estem пациентінің пікірі">
               <span class="hotspot-video-thumb">
                 <img src="/img/videos/video-1.webp" alt="" aria-hidden="true" width="180" height="180">
@@ -285,7 +300,7 @@
     </section>
 
     <!-- 2. CLINIC APPROACH & 4 ADVANTAGES -->
-    <section class="section section--cream" id="platform" aria-labelledby="platform-heading">
+    <section class="section section--cream section-overlap" id="platform" aria-labelledby="platform-heading">
       <div class="container">
         <div class="platform-top">
           <div>
@@ -303,7 +318,7 @@
           </div>
         </div>
 
-        <div class="values-grid">
+        <div class="values-grid" data-reveal>
           <article class="value-col">
             <span class="value-num">01 / ДӘЛДІК</span>
             <h3>Микроскоппен емдеу</h3>
@@ -325,6 +340,14 @@
             <p>Терапевт, имплантолог, ортодонт, ортопед және гнатолог бірлесіп, гигиенадан бастап имплантацияға дейін толық ем жүргізеді.</p>
           </article>
         </div>
+
+        <!-- Millident-Style Diagonal Staggered Stats -->
+        <div class="blinds-stats" data-reveal>
+          <div class="blinds-row"><div class="blinds-item"><span class="blinds-num">5,0</span><span class="blinds-label">2ГИС-тегі <em>жоғары баға</em></span><span class="blinds-note">500+ нақты пациент пікірі</span></div></div>
+          <div class="blinds-row"><div class="blinds-item"><span class="blinds-num">40x</span><span class="blinds-label"><em>микроскоппен</em> дәл емдеу</span><span class="blinds-note">сау тіндерді толық сақтаймыз</span></div></div>
+          <div class="blinds-row"><div class="blinds-item"><span class="blinds-num">8</span><span class="blinds-label"><em>бейінді</em> тіс дәрігері</span><span class="blinds-note">бір емханада толық цикл</span></div></div>
+          <div class="blinds-row"><div class="blinds-item"><span class="blinds-num">0%</span><span class="blinds-label"><em>артық төлемсіз</em> бөліп төлеу</span><span class="blinds-note">серіктес банктер арқылы 24 айға дейін</span></div></div>
+        </div>
       </div>
     </section>
 
@@ -333,10 +356,54 @@
       <div class="brand-m-pattern" aria-hidden="true"></div>
     </div>
 
-    <!-- 3. INTERACTIVE PROCEDURES & TRANSPARENT PRICING -->
-    <section class="section section--ice cv-auto" id="procedures" aria-labelledby="proc-heading">
+    <!-- 2b. SYMPTOM-LED INTENT ACCORDION (Millident Navy Pattern) -->
+    <section class="section section--navy section-overlap cv-auto" id="symptoms" aria-labelledby="symptoms-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Мәселе бойынша таңдау</p>
+            <h2 id="symptoms-heading" class="section-title">Сізді дәл қазір <span class="tiffany-accent">не мазалайды?</span></h2>
+          </div>
+          <p class="section-subtitle">Өзіңізге жақын жағдайды таңдаңыз: біз нақты шешім мен бағытты бірден көрсетеміз.</p>
+        </div>
+
+        <div class="symptom-list" data-reveal>
+          <details class="symptom-item" name="symptoms" open>
+            <summary><span class="symptom-title-wrap"><span class="symptom-title">Әдемі, жарқыраған күлкі қалаймын</span><span class="symptom-count">2 бағыт</span></span><span class="symptom-plus" aria-hidden="true">+</span></summary>
+            <div class="symptom-cards">
+              <a href="/kz/veneers/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">Эстетика</span><span class="symptom-card-price">39 000 ₸-ден</span></div><div><h3>E-max винирлері және виниринг</h3><p>Саңылауларды, сынықтар мен дақтарды артық егеусіз жоямыз. 25 жылға дейін қызмет.</p></div><div class="symptom-card-foot"><span>Бағытты көру</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+              <a href="/kz/aesthetic/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">1 қабылдауда</span><span class="symptom-card-price">15 000 ₸-ден</span></div><div><h3>AirFlow гигиенасы және ZOOM 4 ағарту</h3><p>Тіс тасы мен өңезді тазартып, эмальға зиянсыз 8 реңкке дейін ағартамыз.</p></div><div class="symptom-card-foot"><span>Бағытты көру</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+            </div>
+          </details>
+          <details class="symptom-item" name="symptoms">
+            <summary><span class="symptom-title-wrap"><span class="symptom-title">Тісім жоқ немесе қатты бүлінген</span><span class="symptom-count">2 бағыт</span></span><span class="symptom-plus" aria-hidden="true">+</span></summary>
+            <div class="symptom-cards">
+              <a href="/kz/implants/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">Өмір бойғы кепілдік</span><span class="symptom-card-price">125 000 ₸-ден</span></div><div><h3>IZEN, Neodent, Straumann имплантациясы</h3><p>КЛКТ бойынша 20 минутта ауырсынусыз орнату, көрші тістерді егемейміз.</p></div><div class="symptom-card-foot"><span>Бағытты көру</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+              <a href="/kz/orthopedics/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">3D-қалып</span><span class="symptom-card-price">73 500 ₸-ден</span></div><div><h3>Цирконий және керамика тіс сауыттары</h3><p>Бүлінген тістерді 5 жылға дейінгі кепілдікпен берік қалпына келтіру.</p></div><div class="symptom-card-foot"><span>Бағытты көру</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+            </div>
+          </details>
+          <details class="symptom-item" name="symptoms">
+            <summary><span class="symptom-title-wrap"><span class="symptom-title">Тісім ауырады, емдеу керек</span><span class="symptom-count">2 бағыт</span></span><span class="symptom-plus" aria-hidden="true">+</span></summary>
+            <div class="symptom-cards">
+              <a href="/kz/therapy/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">Микроскоп 40x</span><span class="symptom-card-price">25 000 ₸-ден</span></div><div><h3>Тіс жегісін, пульпитті және өзектерді емдеу</h3><p>Күрделі тістерді микроскоппен сақтаймыз. Заманауи ауырсынусыз анестезия.</p></div><div class="symptom-card-foot"><span>Бағытты көру</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+              <a href="/kz/aesthetic/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">Қорқынышсыз</span><span class="symptom-card-price">45 000 ₸-ден</span></div><div><h3>Ұйқыда емдеу (седация)</h3><p>Күйзеліссіз бір қабылдауда бірнеше тісті емдеу немесе имплант орнату.</p></div><div class="symptom-card-foot"><span>Бағытты көру</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+            </div>
+          </details>
+          <details class="symptom-item" name="symptoms">
+            <summary><span class="symptom-title-wrap"><span class="symptom-title">Тістесуім қисық немесе жақ буыны шытырлайды</span><span class="symptom-count">2 бағыт</span></span><span class="symptom-plus" aria-hidden="true">+</span></summary>
+            <div class="symptom-cards">
+              <a href="/kz/orthodontics/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">0% бөліп төлеу</span><span class="symptom-card-price">50 000 ₸-ден</span></div><div><h3>Брекеттер және мөлдір элайнерлер</h3><p>Damon Q, H4 және көрінбейтін элайнерлер. Ем бастағанда диагностика сыйлыққа.</p></div><div class="symptom-card-foot"><span>Бағытты көру</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+              <a href="/kz/gnathology/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">ШТБ диагностикасы</span><span class="symptom-card-price">95 000 ₸-ден</span></div><div><h3>Гнатология және сплинт-терапия</h3><p>Жақ буынының шытырлауын, бруксизм мен бұлшықет кернеуін жоямыз.</p></div><div class="symptom-card-foot"><span>Бағытты көру</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE PROCEDURES & TRANSPARENT PRICING -->
+    <section class="section section--ice section-overlap cv-auto" id="procedures" aria-labelledby="proc-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Бағыттар және бағалар</p>
             <h2 id="proc-heading" class="section-title">Түсінікті емшаралар <span class="tiffany-accent">және ашық бағалар</span></h2>
@@ -520,7 +587,7 @@
     <!-- 4. MONTHLY PROMOTIONS -->
     <section class="section section--white cv-auto" id="promotions" aria-labelledby="promo-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Арнайы ұсыныстар</p>
             <h2 id="promo-heading" class="section-title">Айдың тиімді ұсыныстары</h2>
@@ -590,9 +657,9 @@
     </section>
 
     <!-- 5. INTERACTIVE BEFORE/AFTER + 10 REAL CLINICAL CASES -->
-    <section class="section section--navy cv-auto" id="works" aria-labelledby="works-heading">
+    <section class="section section--navy section-overlap cv-auto" id="works" aria-labelledby="works-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Дейін және Кейін</p>
             <h2 id="works-heading" class="section-title">Өзі үшін сөйлейтін <span class="tiffany-accent">нәтижелер</span></h2>
@@ -672,9 +739,9 @@
     </section>
 
     <!-- 6. TEAM (Uncropped Group Photo + All 8 Real Doctors) -->
-    <section class="section section--cream cv-auto" id="team" aria-labelledby="team-heading">
+    <section class="section section--cream section-overlap cv-auto" id="team" aria-labelledby="team-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Estem командасы</p>
             <h2 id="team-heading" class="section-title">Денсаулығын сеніп тапсыратын <span class="tiffany-accent">дәрігерлер</span></h2>
@@ -682,7 +749,7 @@
           <button type="button" class="btn btn--outline-dark btn--sm" id="toggleAllDoctorsBtn" aria-expanded="false">Барлық 8 дәрігерді көрсету ↓</button>
         </div>
 
-        <div class="team-hero-banner">
+        <div class="team-hero-banner" data-reveal="scale">
           <img src="/img/brand/team-group-full.webp" alt="Астанадағы Estem тіс емханасының командасы" class="team-group-img" width="1440" height="1051" loading="lazy">
           <span class="team-floating-clover" aria-hidden="true">
             <img src="/img/brand/clover-tiffany.webp" alt="" width="360" height="360">
@@ -771,7 +838,7 @@
     <!-- 7. INTERACTIVE 5-STEP QUIZ -->
     <section class="section section--white cv-auto" id="quiz" aria-labelledby="quiz-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Жеке диагностика</p>
             <h2 id="quiz-heading" class="section-title">Жеке емдеу жоспарын алыңыз</h2>
@@ -865,7 +932,7 @@
     <!-- 8. VIDEO FACADES & 2GIS REVIEWS -->
     <section class="section section--white cv-auto" id="reviews" aria-labelledby="reviews-heading" style="padding-top: 0;">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Пікірлер · 2ГИС-те 5.0</p>
             <h2 id="reviews-heading" class="section-title">Пациенттеріміздің оқиғалары</h2>
@@ -892,6 +959,27 @@
           <article class="review-card"><div class="review-head"><div><div class="review-author">malik zh</div><div class="review-date">27 маусым 2026</div></div><span class="review-source">2ГИС</span></div><div class="review-stars" aria-label="5-тен 5">★★★★★</div><blockquote>Аяулым Ибадуллақызы өте мықты ортодонт, бәріне ұсынамын! Әр кезеңді мұқият түсіндіреді. Дәл осы емханаға келгеніме қуаныштымын.</blockquote></article>
         </div>
 
+        <div class="ratings-table" data-reveal>
+          <a href="https://2gis.kz/astana/firm/70000001101120597/tab/reviews" target="_blank" rel="noopener noreferrer" class="rating-row">
+            <span class="rating-platform"><span class="rating-dot-icon">2G</span><span>2ГИС Астана</span></span>
+            <span class="rating-big-mask"><span class="rating-big-num">5.0</span></span>
+            <span class="rating-meta"><span class="rating-meta-stars">★★★★★</span><span class="rating-meta-sub">503 нақты пациент пікірі</span></span>
+            <span class="rating-go" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://yandex.kz/maps/ru/org/estem/174227614018/" target="_blank" rel="noopener noreferrer" class="rating-row">
+            <span class="rating-platform"><span class="rating-dot-icon">Я</span><span>Яндекс Карталар</span></span>
+            <span class="rating-big-mask"><span class="rating-big-num">5.0</span></span>
+            <span class="rating-meta"><span class="rating-meta-stars">★★★★★</span><span class="rating-meta-sub">Астана пациенттерінің жоғары бағасы</span></span>
+            <span class="rating-go" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://www.instagram.com/estem_astana/" target="_blank" rel="noopener noreferrer" class="rating-row">
+            <span class="rating-platform"><span class="rating-dot-icon">IG</span><span>Instagram @estem_astana</span></span>
+            <span class="rating-big-mask"><span class="rating-big-num">100%</span></span>
+            <span class="rating-meta"><span class="rating-meta-stars">★★★★★</span><span class="rating-meta-sub">Күнделікті нақты Дейін / Кейін нәтижелері</span></span>
+            <span class="rating-go" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
         <div style="margin-top: 28px; text-align: center;">
           <a href="https://2gis.kz/astana/firm/70000001101120597/tab/reviews" target="_blank" rel="noopener noreferrer" class="btn btn--outline-dark">2ГИС-тегі 500+ пікірді оқу ↗</a>
         </div>
@@ -899,7 +987,7 @@
     </section>
 
     <!-- 9. FAQ -->
-    <section class="section section--cream cv-auto" id="faq" aria-labelledby="faq-heading">
+    <section class="section section--cream section-overlap cv-auto" id="faq" aria-labelledby="faq-heading">
       <div class="container faq-grid">
         <div>
           <p class="eyebrow">Ашық жауаптар</p>
@@ -920,7 +1008,7 @@
     </section>
 
     <!-- 10. LEAD CAPTURE & CONTACTS -->
-    <section class="section section--navy cv-auto" id="contact" aria-labelledby="contact-heading">
+    <section class="section section--navy section-overlap cv-auto" id="contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="cta-split">
           <div>
@@ -987,7 +1075,13 @@
   </div>
 
   <!-- ===================== FOOTER ===================== -->
-  <footer class="site-footer" id="siteFooter">
+  <footer class="site-footer section-overlap" id="siteFooter">
+    <div class="footer-marquee" aria-hidden="true">
+      <div class="footer-marquee-track">
+        <span>күлкіңізге қамқорлық · estem астана · ауырсынусыз емдеу · 2гис-те 5.0 ·</span>
+        <span>күлкіңізге қамқорлық · estem астана · ауырсынусыз емдеу · 2гис-те 5.0 ·</span>
+      </div>
+    </div>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -1046,6 +1140,7 @@
           <a href="/kz/privacy-policy.html">Құпиялылық</a>
           <a href="/kz/public-offer.html">Жария оферта</a>
           <span>Әзірлеген: <a href="https://rustcodes.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-credit">RustCodes</a></span>
+          <button type="button" class="back-to-top" data-scroll-top aria-label="Жоғарыға оралу">↑</button>
         </div>
       </div>
     </div>
@@ -1118,6 +1213,6 @@
     <button type="button" class="btn btn--tiffany btn--sm" id="cookieAcceptBtn">Түсінікті</button>
   </div>
 
-  <script defer src="/js/app.js?v=4.1"></script>
+  <script defer src="/js/app.js?v=4.2"></script>
 </body>
 </html>

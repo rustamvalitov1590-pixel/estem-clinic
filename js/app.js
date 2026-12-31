@@ -125,14 +125,52 @@
     } catch (_) {}
   }
 
-  /* ---------- 4. Adaptive Transparent -> Solid Cream Header on Scroll ---------- */
+  /* ---------- 4. Adaptive Transparent -> Solid Cream Header + Scroll Parallax ---------- */
   const header = document.getElementById('siteHeader');
+  const heroImg = document.querySelector('.hero-backdrop img');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   function syncHeaderScroll() {
-    if (!header) return;
-    header.classList.toggle('is-scrolled', window.scrollY > 48);
+    const y = window.scrollY;
+    if (header) header.classList.toggle('is-scrolled', y > 48);
+    if (heroImg && !reduceMotion && window.innerWidth > 900 && y < 1000) {
+      heroImg.style.transform = `translate3d(0, ${Math.round(y * 0.14)}px, 0) scale(1.04)`;
+    }
   }
   window.addEventListener('scroll', syncHeaderScroll, { passive: true });
   syncHeaderScroll();
+
+  /* ---------- 4b. Smooth Scroll-Triggered Reveal Choreography (Millident Style) ---------- */
+  const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
+  if (revealNodes.length && !reduceMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('js-reveal-ready');
+    const revealObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            revealObs.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
+    );
+    revealNodes.forEach((el) => revealObs.observe(el));
+    // Safety fallback so nothing can stay invisible if observer misses a tall element
+    setTimeout(() => {
+      revealNodes.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 1.15) el.classList.add('is-revealed');
+      });
+    }, 850);
+  }
+
+  /* ---------- 4c. Smooth Back-to-Top Button ---------- */
+  document.querySelectorAll('[data-scroll-top]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  });
 
   /* ---------- 5. Accessible Live Announcer ---------- */
   const announcer = document.createElement('div');

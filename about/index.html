@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://estem.kz/img/hero/hero-editorial-desktop.webp">
   <link rel="preload" href="/fonts/tt-hoves-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/tt-hoves-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=4.1">
+  <link rel="stylesheet" href="/css/styles.css?v=4.2">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -171,7 +171,7 @@
       </div>
     </section>
 
-    <section class="section section--cream">
+    <section class="section section--cream section-overlap">
       <div class="container">
         <div class="about-stats">
           <div class="about-stat-card"><span class="about-stat-num">5,0 ★</span><p>рейтинг и 500+ отзывов в 2ГИС</p></div>
@@ -184,8 +184,8 @@
 
     <section class="section section--white cv-auto" aria-labelledby="eq-heading">
       <div class="container">
-        <div class="section-head"><div><p class="eyebrow">Оборудование и протоколы</p><h2 id="eq-heading" class="section-title">Точность и безопасность</h2></div></div>
-        <div class="indications-grid">
+        <div class="section-head" data-reveal><div><p class="eyebrow">Оборудование и протоколы</p><h2 id="eq-heading" class="section-title">Точность и безопасность</h2></div></div>
+        <div class="indications-grid" data-reveal>
           <article class="indication-card"><h3>Дентальный микроскоп (40x)</h3><p>Сохраняем живые ткани зуба и герметично проходим сложные корневые каналы.</p></article>
           <article class="indication-card"><h3>3D-томография и цифровой скан</h3><p>КЛКТ и внутриротовое 3D-сканирование для точного планирования без слепков.</p></article>
           <article class="indication-card"><h3>Стерилизация класса B</h3><p>Многоступенчатая обработка, автоклавирование и индивидуальная упаковка инструментов.</p></article>
@@ -198,7 +198,7 @@
 
     <section class="section section--cream cv-auto" aria-labelledby="legal-heading">
       <div class="container">
-        <div class="section-head"><div><p class="eyebrow">Официальные данные</p><h2 id="legal-heading" class="section-title">Реквизиты клиники</h2></div></div>
+        <div class="section-head" data-reveal><div><p class="eyebrow">Официальные данные</p><h2 id="legal-heading" class="section-title">Реквизиты клиники</h2></div></div>
         <div class="legal-box">
           <div class="legal-row"><strong>Юридическое лицо</strong><span>ТОО «DAMU DENTAL» (бренд Estem)</span></div>
           <div class="legal-row"><strong>БИН</strong><span>240640022823</span></div>
@@ -250,7 +250,13 @@
     <div class="brand-m-pattern" aria-hidden="true"></div>
   </div>
 
-  <footer class="site-footer" id="siteFooter">
+  <footer class="site-footer section-overlap" id="siteFooter">
+    <div class="footer-marquee" aria-hidden="true">
+      <div class="footer-marquee-track">
+        <span>забота о вашей улыбке · estem астана · лечение без боли · 5.0 в 2гис ·</span>
+        <span>забота о вашей улыбке · estem астана · лечение без боли · 5.0 в 2гис ·</span>
+      </div>
+    </div>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -304,6 +310,7 @@
           <a href="/privacy-policy.html">Конфиденциальность</a>
           <a href="/public-offer.html">Публичная оферта</a>
           <span>Разработка: <a href="https://rustcodes.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-credit">RustCodes</a></span>
+          <button type="button" class="back-to-top" data-scroll-top aria-label="Наверх">↑</button>
         </div>
       </div>
     </div>
@@ -349,6 +356,6 @@
     <button type="button" class="btn btn--tiffany btn--sm" id="cookieAcceptBtn">Понятно</button>
   </div>
 
-  <script defer src="/js/app.js?v=4.1"></script>
+  <script defer src="/js/app.js?v=4.2"></script>
 </body>
 </html>

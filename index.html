@@ -39,7 +39,7 @@
   <link rel="preload" as="image" href="img/hero/hero-editorial-mobile.webp" media="(max-width: 640px)" fetchpriority="high" type="image/webp">
 
   <!-- Unified Versioned Brandbook Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=4.1">
+  <link rel="stylesheet" href="css/styles.css?v=4.2">
 
   <!-- Structured Data: Dentist -->
   <script type="application/ld+json">
@@ -272,10 +272,25 @@
 
           <!-- Interactive Hotspot Pins (MeduMind inspired - clean, never blocking face) -->
           <div class="hero-hotspots">
-            <a href="#works" class="hotspot-pill">
+            <a href="/doctors/" class="hero-doc-stack-link">
+              <span class="hero-doc-avatars" aria-hidden="true">
+                <img src="/img/doctors/doctor_azamat_v2.webp" alt="" width="72" height="72">
+                <img src="/img/doctors/doctor_ayaulym.webp" alt="" width="72" height="72">
+                <img src="/img/doctors/doctor_akniet.webp" alt="" width="72" height="72">
+                <img src="/img/doctors/doctor_nuraim.webp" alt="" width="72" height="72">
+              </span>
+              <span class="hero-doc-meta">
+                <strong>8 профильных врачей</strong>
+                <span>Смотреть команду ↗</span>
+              </span>
+            </a>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <a href="#platform" class="hero-scroll-btn" aria-label="Листать ниже">↓</a>
+              <a href="#works" class="hotspot-pill">
               <span class="hotspot-dot" aria-hidden="true"></span>
               <span>Живые кейсы До ↔ После ↗</span>
             </a>
+            </div>
             <button type="button" class="hotspot-pill hotspot-pill--video" data-open-video="https://kinescope.io/embed/c1j4pgonbm9S62WaqamRiq?fit=cover" data-video-title="Отзыв пациента Estem">
               <span class="hotspot-video-thumb">
                 <img src="img/videos/video-1.webp" alt="" aria-hidden="true" width="180" height="180">
@@ -288,7 +303,7 @@
     </section>
 
     <!-- 2. BRAND PLATFORM & 4 OFFICIAL VALUES (Warm Cream #F3ECE6 - Brandbook pp. 3–8) -->
-    <section class="section section--cream" id="platform" aria-labelledby="platform-heading">
+    <section class="section section--cream section-overlap" id="platform" aria-labelledby="platform-heading">
       <div class="container">
         <div class="platform-top">
           <div>
@@ -307,7 +322,7 @@
         </div>
 
         <!-- 4 Official Brandbook Values (Page 8 verbatim spirit) -->
-        <div class="values-grid">
+        <div class="values-grid" data-reveal>
           <article class="value-col">
             <span class="value-num">01 / ТОЧНОСТЬ</span>
             <h3>Лечение под микроскопом</h3>
@@ -329,6 +344,14 @@
             <p>Терапевты, имплантологи, ортодонты, ортопеды и гнатолог работают вместе: от гигиены до виниров и имплантации под ключ.</p>
           </article>
         </div>
+
+        <!-- Millident-Style Diagonal Staggered Stats -->
+        <div class="blinds-stats" data-reveal>
+          <div class="blinds-row"><div class="blinds-item"><span class="blinds-num">5,0</span><span class="blinds-label">рейтинг клиники <em>в 2ГИС</em></span><span class="blinds-note">на основе 500+ реальных отзывов</span></div></div>
+          <div class="blinds-row"><div class="blinds-item"><span class="blinds-num">40x</span><span class="blinds-label">увеличение <em>под микроскопом</em></span><span class="blinds-note">сохраняем здоровые ткани зуба</span></div></div>
+          <div class="blinds-row"><div class="blinds-item"><span class="blinds-num">8</span><span class="blinds-label"><em>профильных</em> врачей в команде</span><span class="blinds-note">полный цикл лечения в одном месте</span></div></div>
+          <div class="blinds-row"><div class="blinds-item"><span class="blinds-num">0%</span><span class="blinds-label"><em>честная</em> рассрочка без переплат</span><span class="blinds-note">до 24 месяцев через банки-партнеры</span></div></div>
+        </div>
       </div>
     </section>
 
@@ -337,10 +360,54 @@
       <div class="brand-m-pattern" aria-hidden="true"></div>
     </div>
 
-    <!-- 3. INTERACTIVE PROCEDURES & TRANSPARENT PRICING (Fave Clinic Section 4 Signature!) -->
-    <section class="section section--ice cv-auto" id="procedures" aria-labelledby="proc-heading">
+    <!-- 2b. SYMPTOM-LED INTENT ACCORDION (Millident Navy Pattern) -->
+    <section class="section section--navy section-overlap cv-auto" id="symptoms" aria-labelledby="symptoms-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">Подбор по задаче</p>
+            <h2 id="symptoms-heading" class="section-title">Что вас беспокоит <span class="tiffany-accent">прямо сейчас?</span></h2>
+          </div>
+          <p class="section-subtitle">Выберите вашу ситуацию: покажем точное направление, стартовую цену и профильных врачей.</p>
+        </div>
+
+        <div class="symptom-list" data-reveal>
+          <details class="symptom-item" name="symptoms" open>
+            <summary><span class="symptom-title-wrap"><span class="symptom-title">Хочу красивую и естественную улыбку</span><span class="symptom-count">2 направления</span></span><span class="symptom-plus" aria-hidden="true">+</span></summary>
+            <div class="symptom-cards">
+              <a href="/veneers/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">Эстетика</span><span class="symptom-card-price">от 39 000 ₸</span></div><div><h3>Виниры E-max и виниринг</h3><p>Закрываем щели, сколы и потемнение эмали с примеркой улыбки до фиксации. Срок службы до 25 лет.</p></div><div class="symptom-card-foot"><span>Перейти к услуге</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+              <a href="/aesthetic/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">За 1 визит</span><span class="symptom-card-price">от 15 000 ₸</span></div><div><h3>Профгигиена AirFlow и ZOOM 4</h3><p>Убираем налет и камень за 45 минут, осветляем зубы до 8 тонов бережно для эмали.</p></div><div class="symptom-card-foot"><span>Перейти к услуге</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+            </div>
+          </details>
+          <details class="symptom-item" name="symptoms">
+            <summary><span class="symptom-title-wrap"><span class="symptom-title">Нет зуба или он сильно разрушен</span><span class="symptom-count">2 направления</span></span><span class="symptom-plus" aria-hidden="true">+</span></summary>
+            <div class="symptom-cards">
+              <a href="/implants/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">Пожизненная гарантия</span><span class="symptom-card-price">от 125 000 ₸</span></div><div><h3>Имплантация IZEN, Neodent, Straumann</h3><p>Установка по 3D-КТ за 20 минут без боли и без обточки соседних здоровых зубов.</p></div><div class="symptom-card-foot"><span>Перейти к услуге</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+              <a href="/orthopedics/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">3D-слепок</span><span class="symptom-card-price">от 73 500 ₸</span></div><div><h3>Циркониевые и керамические коронки</h3><p>Надежное восстановление разрушенных зубов с официальной гарантией до 5 лет.</p></div><div class="symptom-card-foot"><span>Перейти к услуге</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+            </div>
+          </details>
+          <details class="symptom-item" name="symptoms">
+            <summary><span class="symptom-title-wrap"><span class="symptom-title">Болит зуб или нужна помощь без страха</span><span class="symptom-count">2 направления</span></span><span class="symptom-plus" aria-hidden="true">+</span></summary>
+            <div class="symptom-cards">
+              <a href="/therapy/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">Микроскоп 40x</span><span class="symptom-card-price">от 25 000 ₸</span></div><div><h3>Лечение кариеса, пульпита и каналов</h3><p>Спасаем сложные зубы под оптическим увеличением с комфортной анестезией.</p></div><div class="symptom-card-foot"><span>Перейти к услуге</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+              <a href="/aesthetic/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">Без стресса</span><span class="symptom-card-price">от 45 000 ₸</span></div><div><h3>Лечение зубов во сне (седация)</h3><p>Позволяет вылечить несколько зубов или провести имплантацию за один визит без страха.</p></div><div class="symptom-card-foot"><span>Перейти к услуге</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+            </div>
+          </details>
+          <details class="symptom-item" name="symptoms">
+            <summary><span class="symptom-title-wrap"><span class="symptom-title">Нужно выровнять прикус или щелкает челюсть</span><span class="symptom-count">2 направления</span></span><span class="symptom-plus" aria-hidden="true">+</span></summary>
+            <div class="symptom-cards">
+              <a href="/orthodontics/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">Рассрочка 0%</span><span class="symptom-card-price">от 50 000 ₸</span></div><div><h3>Брекеты Damon Q, H4 и элайнеры</h3><p>Исправление прикуса детям и взрослым. Диагностика в подарок при начале лечения.</p></div><div class="symptom-card-foot"><span>Перейти к услуге</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+              <a href="/gnathology/" class="symptom-card"><div class="symptom-card-top"><span class="symptom-card-tag">Диагностика ВНЧС</span><span class="symptom-card-price">от 95 000 ₸</span></div><div><h3>Гнатология и сплинт-терапия</h3><p>Убираем щелчки, хруст, бруксизм и перегрузку жевательных мышц по 3D-протоколу.</p></div><div class="symptom-card-foot"><span>Перейти к услуге</span><span class="symptom-arrow" aria-hidden="true">→</span></div></a>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE PROCEDURES & TRANSPARENT PRICING (Fave Clinic Section 4 Signature!) -->
+    <section class="section section--ice section-overlap cv-auto" id="procedures" aria-labelledby="proc-heading">
+      <div class="container">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Направления и прайс</p>
             <h2 id="proc-heading" class="section-title">Понятные процедуры <span class="tiffany-accent">и честные цены</span></h2>
@@ -524,7 +591,7 @@
     <!-- 4. MONTHLY PROMOTIONS (Warm Cream Cards - Apelsin Cleanliness) -->
     <section class="section section--white cv-auto" id="promotions" aria-labelledby="promo-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Спецпредложения</p>
             <h2 id="promo-heading" class="section-title">Акции месяца на ключевые направления</h2>
@@ -594,9 +661,9 @@
     </section>
 
     <!-- 5. INTERACTIVE BEFORE/AFTER + 10 REAL CLINICAL CASES (Official Brandbook Navy #172535) -->
-    <section class="section section--navy cv-auto" id="works" aria-labelledby="works-heading">
+    <section class="section section--navy section-overlap cv-auto" id="works" aria-labelledby="works-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">До и После</p>
             <h2 id="works-heading" class="section-title">Результаты, которые <span class="tiffany-accent">говорят за себя</span></h2>
@@ -677,9 +744,9 @@
     </section>
 
     <!-- 6. TEAM (Fave Section 5 Group Photo + Floating Clover Emblem + All 8 Real Doctors) -->
-    <section class="section section--cream cv-auto" id="team" aria-labelledby="team-heading">
+    <section class="section section--cream section-overlap cv-auto" id="team" aria-labelledby="team-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Команда Estem</p>
             <h2 id="team-heading" class="section-title">Врачи, которым <span class="tiffany-accent">доверяют здоровье</span></h2>
@@ -687,7 +754,7 @@
           <button type="button" class="btn btn--outline-dark btn--sm" id="toggleAllDoctorsBtn" aria-expanded="false">Показать всех 8 врачей ↓</button>
         </div>
 
-        <div class="team-hero-banner">
+        <div class="team-hero-banner" data-reveal="scale">
           <img src="img/brand/team-group-full.webp" alt="Команда стоматологической клиники Estem в Астане" class="team-group-img" width="1440" height="1051" loading="lazy">
           <span class="team-floating-clover" aria-hidden="true">
             <img src="img/brand/clover-tiffany.webp" alt="" width="360" height="360">
@@ -776,7 +843,7 @@
     <!-- 7. INTERACTIVE 5-STEP QUIZ -->
     <section class="section section--white cv-auto" id="quiz" aria-labelledby="quiz-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Персональная диагностика</p>
             <h2 id="quiz-heading" class="section-title">Получите индивидуальный план лечения</h2>
@@ -870,7 +937,7 @@
     <!-- 8. VIDEO FACADES & 2GIS REVIEWS -->
     <section class="section section--white cv-auto" id="reviews" aria-labelledby="reviews-heading" style="padding-top: 0;">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Отзывы · 5.0 в 2ГИС</p>
             <h2 id="reviews-heading" class="section-title">Истории наших пациентов</h2>
@@ -897,6 +964,27 @@
           <article class="review-card"><div class="review-head"><div><div class="review-author">malik zh</div><div class="review-date">27 июня 2026</div></div><span class="review-source">2ГИС</span></div><div class="review-stars" aria-label="5 из 5">★★★★★</div><blockquote>Классный ортодонт Аяулым Ибадуллаевна, всем советую! Очень внимательная, все подробно объясняет. Рад, что обратился именно сюда.</blockquote></article>
         </div>
 
+        <div class="ratings-table" data-reveal>
+          <a href="https://2gis.kz/astana/firm/70000001101120597/tab/reviews" target="_blank" rel="noopener noreferrer" class="rating-row">
+            <span class="rating-platform"><span class="rating-dot-icon">2G</span><span>2ГИС Астана</span></span>
+            <span class="rating-big-mask"><span class="rating-big-num">5.0</span></span>
+            <span class="rating-meta"><span class="rating-meta-stars">★★★★★</span><span class="rating-meta-sub">503 проверенных отзыва пациентов</span></span>
+            <span class="rating-go" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://yandex.kz/maps/ru/org/estem/174227614018/" target="_blank" rel="noopener noreferrer" class="rating-row">
+            <span class="rating-platform"><span class="rating-dot-icon">Я</span><span>Яндекс Карты</span></span>
+            <span class="rating-big-mask"><span class="rating-big-num">5.0</span></span>
+            <span class="rating-meta"><span class="rating-meta-stars">★★★★★</span><span class="rating-meta-sub">Высокая оценка пациентов в Астане</span></span>
+            <span class="rating-go" aria-hidden="true">↗</span>
+          </a>
+          <a href="https://www.instagram.com/estem_astana/" target="_blank" rel="noopener noreferrer" class="rating-row">
+            <span class="rating-platform"><span class="rating-dot-icon">IG</span><span>Instagram @estem_astana</span></span>
+            <span class="rating-big-mask"><span class="rating-big-num">100%</span></span>
+            <span class="rating-meta"><span class="rating-meta-stars">★★★★★</span><span class="rating-meta-sub">Ежедневные живые кейсы До и После</span></span>
+            <span class="rating-go" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
         <div style="margin-top: 28px; text-align: center;">
           <a href="https://2gis.kz/astana/firm/70000001101120597/tab/reviews" target="_blank" rel="noopener noreferrer" class="btn btn--outline-dark">Читать все 500+ отзывов в 2ГИС ↗</a>
         </div>
@@ -904,7 +992,7 @@
     </section>
 
     <!-- 9. FAQ (Warm Cream #F3ECE6) -->
-    <section class="section section--cream cv-auto" id="faq" aria-labelledby="faq-heading">
+    <section class="section section--cream section-overlap cv-auto" id="faq" aria-labelledby="faq-heading">
       <div class="container faq-grid">
         <div>
           <p class="eyebrow">Ясность во всём</p>
@@ -925,7 +1013,7 @@
     </section>
 
     <!-- 10. CALM LEAD CAPTURE & CONTACTS (Official Brandbook Navy #172535) -->
-    <section class="section section--navy cv-auto" id="contact" aria-labelledby="contact-heading">
+    <section class="section section--navy section-overlap cv-auto" id="contact" aria-labelledby="contact-heading">
       <div class="container">
         <div class="cta-split">
           <div>
@@ -992,7 +1080,13 @@
   </div>
 
   <!-- ===================== FOOTER ===================== -->
-  <footer class="site-footer" id="siteFooter">
+  <footer class="site-footer section-overlap" id="siteFooter">
+    <div class="footer-marquee" aria-hidden="true">
+      <div class="footer-marquee-track">
+        <span>забота о вашей улыбке · estem астана · лечение без боли · 5.0 в 2гис ·</span>
+        <span>забота о вашей улыбке · estem астана · лечение без боли · 5.0 в 2гис ·</span>
+      </div>
+    </div>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -1051,6 +1145,7 @@
           <a href="privacy-policy.html">Конфиденциальность</a>
           <a href="public-offer.html">Публичная оферта</a>
           <span>Разработка: <a href="https://rustcodes.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-credit">RustCodes</a></span>
+          <button type="button" class="back-to-top" data-scroll-top aria-label="Наверх">↑</button>
         </div>
       </div>
     </div>
@@ -1123,6 +1218,6 @@
     <button type="button" class="btn btn--tiffany btn--sm" id="cookieAcceptBtn">Понятно</button>
   </div>
 
-  <script defer src="js/app.js?v=4.1"></script>
+  <script defer src="js/app.js?v=4.2"></script>
 </body>
 </html>

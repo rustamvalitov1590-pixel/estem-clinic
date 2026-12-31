@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://estem.kz/img/hero/hero-editorial-desktop.webp">
   <link rel="preload" href="/fonts/tt-hoves-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/tt-hoves-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=4.1">
+  <link rel="stylesheet" href="/css/styles.css?v=4.2">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -289,15 +289,15 @@
       </div>
     </section>
 
-    <section class="section section--cream" aria-labelledby="ind-heading">
+    <section class="section section--cream section-overlap" aria-labelledby="ind-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Показания</p>
             <h2 id="ind-heading" class="section-title">Какие задачи решаем</h2>
           </div>
         </div>
-        <div class="indications-grid">
+        <div class="indications-grid" data-reveal>
           <article class="indication-card"><h3>Щелчки и хруст при открывании рта</h3><p>Возвращаем суставную головку и диск в физиологичное положение.</p></article>
           <article class="indication-card"><h3>Боль в челюсти, ушах и висках</h3><p>Снимаем гипертонус жевательных мышц и связанные головные боли.</p></article>
           <article class="indication-card"><h3>Бруксизм (скрежет зубами ночью)</h3><p>Защищаем эмаль и коронки индивидуальной разгрузочной каппой.</p></article>
@@ -310,14 +310,14 @@
 
     <section class="section section--ice cv-auto" id="prices" aria-labelledby="prices-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Прозрачный прайс-лист</p>
             <h2 id="prices-heading" class="section-title">Стоимость лечения</h2>
           </div>
           <p class="section-subtitle">Точная смета фиксируется на 3D-диагностике до начала процедур. Доступна рассрочка 0% до 24 месяцев.</p>
         </div>
-        <div class="price-sheet-grid">
+        <div class="price-sheet-grid" data-reveal>
                     <div class="price-sheet-card">
             <div class="price-sheet-head"><h3>Гнатология и ВНЧС</h3><span class="price-sheet-note">Индивидуальный расчет по КЛКТ и сканированию</span></div>
             <ul class="price-rows" style="margin-block-end: 0;">
@@ -340,13 +340,13 @@
 
     <section class="section section--white cv-auto" aria-labelledby="steps-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Этапы лечения</p>
             <h2 id="steps-heading" class="section-title">Как проходит прием</h2>
           </div>
         </div>
-        <div class="steps-grid">
+        <div class="steps-grid" data-reveal>
           <article class="step-card"><span class="step-num">01</span><h3>Осмотр и пальпация мышц</h3><p>Оцениваем симметрию движений челюсти, щелчки и точки перегрузки.</p></article>
           <article class="step-card"><span class="step-num">02</span><h3>Цифровая диагностика</h3><p>Проводим КЛКТ сустава и 3D-сканирование зубных рядов.</p></article>
           <article class="step-card"><span class="step-num">03</span><h3>Сплинт-терапия</h3><p>Изготавливаем индивидуальную шину для расслабления мышц и разгрузки ВНЧС.</p></article>
@@ -357,7 +357,7 @@
 
     <section class="section section--navy cv-auto" aria-labelledby="cases-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">До и После</p>
             <h2 id="cases-heading" class="section-title">Реальные результаты направления</h2>
@@ -386,7 +386,7 @@
 
     <section class="section section--cream cv-auto" aria-labelledby="docs-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Профильные врачи</p>
             <h2 id="docs-heading" class="section-title">Кто проводит лечение</h2>
@@ -473,7 +473,13 @@
     <div class="brand-m-pattern" aria-hidden="true"></div>
   </div>
 
-  <footer class="site-footer" id="siteFooter">
+  <footer class="site-footer section-overlap" id="siteFooter">
+    <div class="footer-marquee" aria-hidden="true">
+      <div class="footer-marquee-track">
+        <span>забота о вашей улыбке · estem астана · лечение без боли · 5.0 в 2гис ·</span>
+        <span>забота о вашей улыбке · estem астана · лечение без боли · 5.0 в 2гис ·</span>
+      </div>
+    </div>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -527,6 +533,7 @@
           <a href="/privacy-policy.html">Конфиденциальность</a>
           <a href="/public-offer.html">Публичная оферта</a>
           <span>Разработка: <a href="https://rustcodes.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-credit">RustCodes</a></span>
+          <button type="button" class="back-to-top" data-scroll-top aria-label="Наверх">↑</button>
         </div>
       </div>
     </div>
@@ -572,6 +579,6 @@
     <button type="button" class="btn btn--tiffany btn--sm" id="cookieAcceptBtn">Понятно</button>
   </div>
 
-  <script defer src="/js/app.js?v=4.1"></script>
+  <script defer src="/js/app.js?v=4.2"></script>
 </body>
 </html>

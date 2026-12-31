@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://estem.kz/img/hero/hero-editorial-desktop.webp">
   <link rel="preload" href="/fonts/tt-hoves-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/tt-hoves-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=4.1">
+  <link rel="stylesheet" href="/css/styles.css?v=4.2">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -171,7 +171,7 @@
       </div>
     </section>
 
-    <section class="section section--cream">
+    <section class="section section--cream section-overlap">
       <div class="container">
         <div class="about-stats">
           <div class="about-stat-card"><span class="about-stat-num">5,0 ★</span><p>2ГИС-тегі 500+ нақты пациент пікірі</p></div>
@@ -184,8 +184,8 @@
 
     <section class="section section--white cv-auto" aria-labelledby="eq-heading">
       <div class="container">
-        <div class="section-head"><div><p class="eyebrow">Жабдықтар және стандарттар</p><h2 id="eq-heading" class="section-title">Қауіпсіздік пен дәлдік</h2></div></div>
-        <div class="indications-grid">
+        <div class="section-head" data-reveal><div><p class="eyebrow">Жабдықтар және стандарттар</p><h2 id="eq-heading" class="section-title">Қауіпсіздік пен дәлдік</h2></div></div>
+        <div class="indications-grid" data-reveal>
           <article class="indication-card"><h3>Дентальды микроскоп (40x)</h3><p>Тіс тіндерін барынша сақтап, күрделі түбір өзектерін дәл өңдейміз.</p></article>
           <article class="indication-card"><h3>3D-томография және цифрлық скан</h3><p>КЛКТ түсірілімі мен ішкі 3D-сканерлеу арқылы қателіксіз жоспарлау.</p></article>
           <article class="indication-card"><h3>В класты стерилизация</h3><p>Әр аспап көпсатылы тазартудан және автоклавтаудан өтіп, жеке қапталады.</p></article>
@@ -198,7 +198,7 @@
 
     <section class="section section--cream cv-auto" aria-labelledby="legal-heading">
       <div class="container">
-        <div class="section-head"><div><p class="eyebrow">Ресми мәліметтер</p><h2 id="legal-heading" class="section-title">Емхана деректемелері</h2></div></div>
+        <div class="section-head" data-reveal><div><p class="eyebrow">Ресми мәліметтер</p><h2 id="legal-heading" class="section-title">Емхана деректемелері</h2></div></div>
         <div class="legal-box">
           <div class="legal-row"><strong>Заңды тұлға</strong><span>«DAMU DENTAL» ЖШС (Estem бренді)</span></div>
           <div class="legal-row"><strong>БСН (БИН)</strong><span>240640022823</span></div>
@@ -250,7 +250,13 @@
     <div class="brand-m-pattern" aria-hidden="true"></div>
   </div>
 
-  <footer class="site-footer" id="siteFooter">
+  <footer class="site-footer section-overlap" id="siteFooter">
+    <div class="footer-marquee" aria-hidden="true">
+      <div class="footer-marquee-track">
+        <span>күлкіңізге қамқорлық · estem астана · ауырсынусыз емдеу · 2гис-те 5.0 ·</span>
+        <span>күлкіңізге қамқорлық · estem астана · ауырсынусыз емдеу · 2гис-те 5.0 ·</span>
+      </div>
+    </div>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -304,6 +310,7 @@
           <a href="/kz/privacy-policy.html">Құпиялылық</a>
           <a href="/kz/public-offer.html">Жария оферта</a>
           <span>Әзірлеген: <a href="https://rustcodes.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-credit">RustCodes</a></span>
+          <button type="button" class="back-to-top" data-scroll-top aria-label="Жоғарыға оралу">↑</button>
         </div>
       </div>
     </div>
@@ -349,6 +356,6 @@
     <button type="button" class="btn btn--tiffany btn--sm" id="cookieAcceptBtn">Түсінікті</button>
   </div>
 
-  <script defer src="/js/app.js?v=4.1"></script>
+  <script defer src="/js/app.js?v=4.2"></script>
 </body>
 </html>

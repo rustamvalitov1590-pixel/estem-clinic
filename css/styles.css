@@ -2393,3 +2393,445 @@ dialog.estem-dialog::backdrop { background: rgba(23, 37, 53, 0.72); backdrop-fil
     grid-auto-columns: 76vw;
   }
 }
+
+/* ==========================================================================
+   14. MILLIDENT x ESTEM MOTION SYSTEM, OVERLAPPING CARDS & NEW SECTIONS
+   ========================================================================== */
+
+/* 14.1 Rounded-Bottom Morphing Sticky Header on Scroll */
+.site-header.is-scrolled {
+  border-bottom-left-radius: 22px;
+  border-bottom-right-radius: 22px;
+  box-shadow: 0 10px 34px rgba(23, 37, 53, 0.08);
+}
+
+/* 14.2 Overlapping Rounded Architectural Sections */
+.section-overlap {
+  position: relative;
+  border-top-left-radius: clamp(24px, 3vw, 40px);
+  border-top-right-radius: clamp(24px, 3vw, 40px);
+  margin-top: -26px;
+  z-index: 2;
+  box-shadow: 0 -10px 32px rgba(23, 37, 53, 0.06);
+}
+.site-footer.section-overlap {
+  margin-top: -26px;
+  z-index: 5;
+  overflow: hidden;
+}
+
+/* 14.3 Silky Scroll-Reveal Choreography (progressive enhancement via .js-reveal-ready) */
+.js-reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.js-reveal-ready [data-reveal="left"] { transform: translate3d(-24px, 0, 0); }
+.js-reveal-ready [data-reveal="scale"] { transform: scale(0.96); }
+.js-reveal-ready [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* 14.4 Enhanced Tactile Pill CTA Micro-Interactions (Millident Inspired) */
+.btn--with-circle .btn-circle {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s, color 0.25s;
+}
+.btn--with-circle:hover .btn-circle {
+  transform: scale(1.08) rotate(12deg);
+  background: var(--estem-navy);
+  color: var(--estem-tiffany);
+}
+
+/* 14.5 Hero Doctor Avatar Stack + Circular Down Scroll Cue (Millident Signature) */
+.hero-doc-stack-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px 8px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(23, 37, 53, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--estem-white);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s, background-color 0.25s;
+}
+.hero-doc-stack-link:hover {
+  transform: translateY(-3px);
+  border-color: var(--estem-tiffany);
+  background: rgba(23, 37, 53, 0.82);
+}
+.hero-doc-avatars {
+  display: flex;
+  align-items: center;
+}
+.hero-doc-avatars img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
+  background: var(--estem-cream);
+  border: 2px solid var(--estem-navy);
+  margin-left: -10px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero-doc-avatars img:first-child { margin-left: 0; }
+.hero-doc-stack-link:hover .hero-doc-avatars img { transform: translateX(2px); }
+.hero-doc-meta { display: flex; flex-direction: column; line-height: 1.2; text-align: left; }
+.hero-doc-meta strong { font-size: 0.8rem; font-weight: 500; color: var(--estem-white); }
+.hero-doc-meta span { font-size: 0.7rem; color: var(--estem-tiffany); }
+
+.hero-scroll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: var(--estem-white);
+  font-size: 1.1rem;
+  transition: background-color 0.25s, color 0.25s, transform 0.25s;
+}
+.hero-scroll-btn:hover {
+  background: var(--estem-tiffany);
+  border-color: var(--estem-tiffany);
+  color: var(--estem-navy);
+  transform: translateY(3px);
+}
+
+/* 14.6 Diagonal Staggered "Blinds" Stats (Millident .Advantages Pattern) */
+.blinds-stats {
+  margin-top: clamp(32px, 4.5vw, 56px);
+  border-top: 1px solid var(--line-light);
+}
+.blinds-row {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: baseline;
+  padding-block: clamp(18px, 2.4vw, 28px);
+  border-bottom: 1px solid var(--line-light);
+  transition: background-color 0.3s;
+}
+.blinds-row:hover { background: rgba(169, 210, 211, 0.12); }
+.blinds-item {
+  grid-column: span 7;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+}
+.blinds-row:nth-child(2) .blinds-item { grid-column: 3 / span 8; }
+.blinds-row:nth-child(3) .blinds-item { grid-column: 5 / span 8; }
+.blinds-row:nth-child(4) .blinds-item { grid-column: 2 / span 9; }
+
+.blinds-num {
+  font-size: clamp(2.1rem, 4.2vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--estem-navy);
+}
+.blinds-label {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 500;
+  color: var(--estem-navy);
+}
+.blinds-label em {
+  font-style: normal;
+  color: var(--estem-tiffany-deep);
+}
+.blinds-note {
+  font-size: var(--fs-xs);
+  color: var(--ink-muted);
+  margin-left: auto;
+}
+
+/* 14.7 Symptom-Led Interactive Accordion (Millident Navy Signature Section) */
+.symptom-list {
+  display: grid;
+  border-top: 1px solid var(--line-dark);
+}
+.symptom-item {
+  border-bottom: 1px solid var(--line-dark);
+}
+.symptom-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: clamp(20px, 2.8vw, 30px);
+  cursor: pointer;
+  list-style: none;
+}
+.symptom-item summary::-webkit-details-marker { display: none; }
+.symptom-title-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.symptom-title {
+  font-size: clamp(1.32rem, 2.6vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--estem-white);
+  transition: color 0.25s;
+}
+.symptom-item summary:hover .symptom-title,
+.symptom-item[open] .symptom-title {
+  color: var(--estem-tiffany);
+}
+.symptom-count {
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: rgba(169, 210, 211, 0.16);
+  color: var(--estem-tiffany);
+  white-space: nowrap;
+}
+.symptom-plus {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--estem-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 400;
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s, color 0.25s, border-color 0.25s;
+}
+.symptom-item summary:hover .symptom-plus,
+.symptom-item[open] .symptom-plus {
+  background: var(--estem-tiffany);
+  border-color: var(--estem-tiffany);
+  color: var(--estem-navy);
+}
+.symptom-item[open] .symptom-plus { transform: rotate(45deg); }
+
+.symptom-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-bottom: 28px;
+}
+.symptom-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--r-md);
+  background: var(--estem-white);
+  color: var(--estem-navy);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s;
+}
+.symptom-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+}
+.symptom-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.symptom-card-tag {
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--estem-tiffany-deep);
+  background: var(--estem-tiffany-tint);
+  padding: 4px 12px;
+  border-radius: var(--r-pill);
+}
+.symptom-card-price {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--estem-navy);
+  white-space: nowrap;
+}
+.symptom-card h3 {
+  font-size: 1.24rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.symptom-card p {
+  font-size: var(--fs-sm);
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+.symptom-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-light);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  color: var(--estem-navy);
+}
+.symptom-arrow {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--estem-cream);
+  color: var(--estem-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s, color 0.25s;
+}
+.symptom-card:hover .symptom-arrow {
+  background: var(--estem-navy);
+  color: var(--estem-tiffany);
+  transform: translateX(3px);
+}
+
+/* 14.8 External Ratings Editorial Table (Millident Masked 5.0 Pattern) */
+.ratings-table {
+  margin-top: clamp(32px, 4.5vw, 48px);
+  border-top: 1px solid var(--line-light);
+}
+.rating-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding-block: 18px;
+  border-bottom: 1px solid var(--line-light);
+  transition: background-color 0.25s;
+}
+.rating-row:hover { background: rgba(169, 210, 211, 0.14); }
+.rating-platform {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--estem-navy);
+}
+.rating-dot-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--estem-cream);
+  color: var(--estem-tiffany-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+.rating-big-mask {
+  overflow: hidden;
+  line-height: 1;
+}
+.rating-big-num {
+  display: inline-block;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: var(--estem-tiffany-deep);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.rating-row:hover .rating-big-num { transform: translateY(-4px); }
+.rating-meta { display: flex; flex-direction: column; gap: 2px; }
+.rating-meta-stars { color: var(--color-star); font-size: 0.92rem; letter-spacing: 2px; }
+.rating-meta-sub { font-size: var(--fs-xs); color: var(--ink-secondary); }
+.rating-go {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--estem-navy);
+  transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+.rating-row:hover .rating-go {
+  background: var(--estem-navy);
+  border-color: var(--estem-navy);
+  color: var(--estem-tiffany);
+  transform: translate(2px, -2px);
+}
+
+/* 14.9 Continuous Translucent Brand Marquee + Back-to-Top Button (Footer) */
+.footer-marquee {
+  overflow: hidden;
+  padding-block: 14px 28px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  user-select: none;
+  pointer-events: none;
+}
+.footer-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 48px;
+  animation: estem-marquee 32s linear infinite;
+}
+.footer-marquee-track span {
+  font-size: clamp(2.2rem, 5.2vw, 4.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: rgba(169, 210, 211, 0.16);
+  white-space: nowrap;
+}
+@keyframes estem-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.back-to-top {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(169, 210, 211, 0.34);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--estem-tiffany);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  transition: background-color 0.25s, color 0.25s, transform 0.25s;
+}
+.back-to-top:hover {
+  background: var(--estem-tiffany);
+  color: var(--estem-navy);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 1080px) {
+  .blinds-row .blinds-item { grid-column: 1 / -1 !important; }
+  .symptom-cards { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .section-overlap { margin-top: -18px; border-top-left-radius: 22px; border-top-right-radius: 22px; }
+  .blinds-row { padding-block: 14px; }
+  .blinds-note { margin-left: 0; width: 100%; }
+  .symptom-plus { width: 38px; height: 38px; font-size: 1.15rem; }
+  .rating-row { grid-template-columns: 1fr auto; gap: 6px 12px; }
+  .rating-big-mask { grid-column: 2; grid-row: 1; text-align: right; }
+  .rating-meta { grid-column: 1; grid-row: 2; }
+  .rating-go { grid-column: 2; grid-row: 2; justify-self: end; width: 36px; height: 36px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal-ready [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .footer-marquee-track { animation: none !important; }
+}

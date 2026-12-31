@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://estem.kz/img/hero/hero-editorial-desktop.webp">
   <link rel="preload" href="/fonts/tt-hoves-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/tt-hoves-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=4.1">
+  <link rel="stylesheet" href="/css/styles.css?v=4.2">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -171,10 +171,10 @@
       </div>
     </section>
 
-    <section class="section section--cream" aria-labelledby="cat-heading">
+    <section class="section section--cream section-overlap" aria-labelledby="cat-heading">
       <div class="container">
-        <div class="section-head"><div><p class="eyebrow">7 бағыт</p><h2 id="cat-heading" class="section-title">Бағытты таңдаңыз</h2></div></div>
-        <div class="catalog-grid">
+        <div class="section-head" data-reveal><div><p class="eyebrow">7 бағыт</p><h2 id="cat-heading" class="section-title">Бағытты таңдаңыз</h2></div></div>
+        <div class="catalog-grid" data-reveal>
                     <a href="/kz/veneers/" class="catalog-card">
             <div class="catalog-card-top">
               <img src="/img/veneering/veneers_3d_icon.webp" alt="" aria-hidden="true" width="560" height="297" loading="lazy">
@@ -238,8 +238,8 @@
 
     <section class="section section--ice cv-auto" id="full-price" aria-labelledby="fp-heading">
       <div class="container">
-        <div class="section-head"><div><p class="eyebrow">Толық прайс-лист</p><h2 id="fp-heading" class="section-title">Барлық қызметтердің бағасы</h2></div></div>
-        <div class="price-sheet-grid">
+        <div class="section-head" data-reveal><div><p class="eyebrow">Толық прайс-лист</p><h2 id="fp-heading" class="section-title">Барлық қызметтердің бағасы</h2></div></div>
+        <div class="price-sheet-grid" data-reveal>
                     <div class="price-sheet-card">
             <div class="price-sheet-head"><h3>Винирлер және виниринг</h3><a href="/kz/veneers/" class="doctor-link">Толығырақ ↗</a></div>
             <ul class="price-rows" style="margin-block-end: 0;">
@@ -378,7 +378,13 @@
     <div class="brand-m-pattern" aria-hidden="true"></div>
   </div>
 
-  <footer class="site-footer" id="siteFooter">
+  <footer class="site-footer section-overlap" id="siteFooter">
+    <div class="footer-marquee" aria-hidden="true">
+      <div class="footer-marquee-track">
+        <span>күлкіңізге қамқорлық · estem астана · ауырсынусыз емдеу · 2гис-те 5.0 ·</span>
+        <span>күлкіңізге қамқорлық · estem астана · ауырсынусыз емдеу · 2гис-те 5.0 ·</span>
+      </div>
+    </div>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -432,6 +438,7 @@
           <a href="/kz/privacy-policy.html">Құпиялылық</a>
           <a href="/kz/public-offer.html">Жария оферта</a>
           <span>Әзірлеген: <a href="https://rustcodes.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-credit">RustCodes</a></span>
+          <button type="button" class="back-to-top" data-scroll-top aria-label="Жоғарыға оралу">↑</button>
         </div>
       </div>
     </div>
@@ -477,6 +484,6 @@
     <button type="button" class="btn btn--tiffany btn--sm" id="cookieAcceptBtn">Түсінікті</button>
   </div>
 
-  <script defer src="/js/app.js?v=4.1"></script>
+  <script defer src="/js/app.js?v=4.2"></script>
 </body>
 </html>

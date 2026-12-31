@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://estem.kz/img/hero/hero-editorial-desktop.webp">
   <link rel="preload" href="/fonts/tt-hoves-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/tt-hoves-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=4.1">
+  <link rel="stylesheet" href="/css/styles.css?v=4.2">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -289,15 +289,15 @@
       </div>
     </section>
 
-    <section class="section section--cream" aria-labelledby="ind-heading">
+    <section class="section section--cream section-overlap" aria-labelledby="ind-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Көрсеткіштер</p>
             <h2 id="ind-heading" class="section-title">Қандай мәселелерді шешеміз</h2>
           </div>
         </div>
-        <div class="indications-grid">
+        <div class="indications-grid" data-reveal>
           <article class="indication-card"><h3>Тіс 50%-дан артық бүлінген</h3><p>Шайнау жүктемесінде жарылып кетпеуі үшін тісті сауытпен нығайтамыз.</p></article>
           <article class="indication-card"><h3>Жүйкесі алынған тіс</h3><p>Түбір өзектерін емдегеннен кейін морт тісті сынудан қорғаймыз.</p></article>
           <article class="indication-card"><h3>Ескі сауыттарды ауыстыру</h3><p>Қызыл иектегі қара жолақты кетіріп, ескі металлокерамиканы цирконийге ауыстырамыз.</p></article>
@@ -310,14 +310,14 @@
 
     <section class="section section--ice cv-auto" id="prices" aria-labelledby="prices-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Ашық прайс-лист</p>
             <h2 id="prices-heading" class="section-title">Емдеу құны</h2>
           </div>
           <p class="section-subtitle">Нақты смета ем басталмас бұрын 3D-диагностикада бекітіледі. 24 айға дейін 0% бөліп төлеу бар.</p>
         </div>
-        <div class="price-sheet-grid">
+        <div class="price-sheet-grid" data-reveal>
                     <div class="price-sheet-card">
             <div class="price-sheet-head"><h3>Тіс сауыттары мен протездер</h3><span class="price-sheet-note">Цифрлық үлгілеу және реңк таңдау</span></div>
             <ul class="price-rows" style="margin-block-end: 0;">
@@ -341,13 +341,13 @@
 
     <section class="section section--white cv-auto" aria-labelledby="steps-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Емдеу кезеңдері</p>
             <h2 id="steps-heading" class="section-title">Қабылдау қалай өтеді</h2>
           </div>
         </div>
-        <div class="steps-grid">
+        <div class="steps-grid" data-reveal>
           <article class="step-card"><span class="step-num">01</span><h3>Диагностика және жоспар</h3><p>3D-түсірілім бойынша түбір жағдайын тексеріп, оңтайлы материал таңдаймыз.</p></article>
           <article class="step-card"><span class="step-num">02</span><h3>Дайындау және 3D-скан</h3><p>Дәл цифрлық скан жасап, дайын болғанша уақытша сауыт қоямыз.</p></article>
           <article class="step-card"><span class="step-num">03</span><h3>Зертханалық дайындау</h3><p>CAD/CAM технологиясымен сауытты микрондық дәлдікпен жасаймыз.</p></article>
@@ -358,7 +358,7 @@
 
     <section class="section section--navy cv-auto" aria-labelledby="cases-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Дейін және Кейін</p>
             <h2 id="cases-heading" class="section-title">Осы бағыттағы нақты нәтижелер</h2>
@@ -387,7 +387,7 @@
 
     <section class="section section--cream cv-auto" aria-labelledby="docs-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div>
             <p class="eyebrow">Бейінді мамандар</p>
             <h2 id="docs-heading" class="section-title">Ем жүргізетін дәрігерлер</h2>
@@ -474,7 +474,13 @@
     <div class="brand-m-pattern" aria-hidden="true"></div>
   </div>
 
-  <footer class="site-footer" id="siteFooter">
+  <footer class="site-footer section-overlap" id="siteFooter">
+    <div class="footer-marquee" aria-hidden="true">
+      <div class="footer-marquee-track">
+        <span>күлкіңізге қамқорлық · estem астана · ауырсынусыз емдеу · 2гис-те 5.0 ·</span>
+        <span>күлкіңізге қамқорлық · estem астана · ауырсынусыз емдеу · 2гис-те 5.0 ·</span>
+      </div>
+    </div>
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
@@ -528,6 +534,7 @@
           <a href="/kz/privacy-policy.html">Құпиялылық</a>
           <a href="/kz/public-offer.html">Жария оферта</a>
           <span>Әзірлеген: <a href="https://rustcodes.vercel.app/" target="_blank" rel="noopener noreferrer" class="footer-credit">RustCodes</a></span>
+          <button type="button" class="back-to-top" data-scroll-top aria-label="Жоғарыға оралу">↑</button>
         </div>
       </div>
     </div>
@@ -573,6 +580,6 @@
     <button type="button" class="btn btn--tiffany btn--sm" id="cookieAcceptBtn">Түсінікті</button>
   </div>
 
-  <script defer src="/js/app.js?v=4.1"></script>
+  <script defer src="/js/app.js?v=4.2"></script>
 </body>
 </html>
