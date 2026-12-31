@@ -17,10 +17,26 @@
   </url>
   <url>
     <loc>https://estem.kz/privacy-policy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/privacy-policy.html" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/privacy-policy.html" />
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/kz/privacy-policy.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/privacy-policy.html" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/privacy-policy.html" />
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://estem.kz/public-offer.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/public-offer.html" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/public-offer.html" />
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/kz/public-offer.html</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/public-offer.html" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/public-offer.html" />
     <priority>0.3</priority>
   </url>
 </urlset>

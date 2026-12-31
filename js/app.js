@@ -1,33 +1,105 @@
 /* ==========================================================================
-   Estem Dental Clinic - Interactive Script (v3.0 Brandbook Edition)
+   Estem Dental Clinic - Interactive Script (v3.6 Bilingual RU/KZ + CRO/PPC)
    Adaptive Header, Live Astana Open Status, Procedure Tabs, Draggable BA,
-   Quiz, Kinescope Facades, Lazy Map, Accessible Dialogs & amoCRM
+   Quiz, Kinescope Facades, Lazy Map, Accessible Dialogs, Analytics & amoCRM
    ========================================================================== */
 (() => {
   'use strict';
 
   const ANALYTICS_YM_ID = 104660935;
   const LEAD_ENDPOINT = '/amocrm/send_lead.php';
+  const IS_KK = (document.documentElement.lang || '').toLowerCase().startsWith('kk');
 
-  /* ---------- 1. UTM Persistence ---------- */
-  const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  const T = IS_KK
+    ? {
+        openNow: 'Қазір ашық',
+        openSub: 'бүгін 20:00-ге дейін · демалыссыз',
+        closedNow: 'Өтінімдер 24/7 қабылданады',
+        closedSub: 'емхана 10:00-де ашылады',
+        doctorsCollapse: 'Дәрігерлер тізімін жинау ↑',
+        doctorsExpand: 'Барлық 8 дәрігерді көрсету ↓',
+        baCases: [
+          {
+            before: '/img/hero/case1-before.webp',
+            after: '/img/hero/case1-after.webp',
+            title: 'E-max керамикалық винирлері · Тіс арасындағы саңылауларды жабу',
+            desc: 'Алдыңғы тістердің эстетикасы мен эмальдің табиғи мөлдірлігін артық егеусіз 2 қабылдауда қалпына келтіру.',
+          },
+          {
+            before: '/img/hero/case2-before.webp',
+            after: '/img/hero/case2-after.webp',
+            title: 'Күлкіні кешенді өзгерту · Bleach әсері',
+            desc: '25 жылға дейін қызмет ететін жұқа керамикалық винирлермен тіс пішіні мен түсін үйлестіру.',
+          },
+        ],
+        casePrefix: 'Нәтиже: ',
+        videoFallback: 'Estem пациентінің бейнепікірі',
+        mapTitle: 'Жол картасы: Estem тіс емханасы, Астана, Р. Қошқарбаев даңғ., 2',
+        defaultService: 'Тегін кеңес',
+        phoneError: 'Нөмірді +7 (7XX) XXX-XX-XX форматында толық енгізіңіз',
+        quizPickOption: 'Жауап нұсқасын таңдаңыз',
+        sending: 'Жіберілуде...',
+        defaultLeadName: 'Сайттан өтінім',
+        defaultFormSource: 'Басты бет (KZ)',
+        langLabel: 'Қазақша (KZ)',
+        submitSuccess: 'Рақмет! Өтініміңіз қабылданды. Estem координаторы 10 минут ішінде хабарласады.',
+        submitError: 'Өтінімді жіберу мүмкін болмады. +7 778 638 06 64 нөміріне қоңырау шалыңыз немесе WhatsApp-қа жазыңыз.',
+      }
+    : {
+        openNow: 'Сейчас открыто',
+        openSub: 'сегодня до 20:00 · без выходных',
+        closedNow: 'Принимаем заявки 24/7',
+        closedSub: 'клиника откроется в 10:00',
+        doctorsCollapse: 'Свернуть список врачей ↑',
+        doctorsExpand: 'Показать всех 8 врачей ↓',
+        baCases: [
+          {
+            before: '/img/hero/case1-before.webp',
+            after: '/img/hero/case1-after.webp',
+            title: 'Керамические виниры E-max · Закрытие промежутков',
+            desc: 'Полное восстановление эстетики передней группы зубов и естественной прозрачности эмали за 2 визита без боли и лишней обточки.',
+          },
+          {
+            before: '/img/hero/case2-before.webp',
+            after: '/img/hero/case2-after.webp',
+            title: 'Комплексное преображение улыбки · Bleach-эффект',
+            desc: 'Коррекция формы, цвета и выравнивание линии улыбки тонкими цельнокерамическими винирами со сроком службы до 25 лет.',
+          },
+        ],
+        casePrefix: 'Кейс: ',
+        videoFallback: 'Видеоотзыв пациента Estem Clinic',
+        mapTitle: 'Карта проезда: Estem Dental Clinic, Астана, пр. Ракымжан Кошкарбаев, 2',
+        defaultService: 'Бесплатная консультация',
+        phoneError: 'Введите номер полностью в формате +7 (7XX) XXX-XX-XX',
+        quizPickOption: 'Выберите вариант ответа',
+        sending: 'Отправляем...',
+        defaultLeadName: 'Заявка с сайта',
+        defaultFormSource: 'Главная страница (RU)',
+        langLabel: 'Русский (RU)',
+        submitSuccess: 'Спасибо! Заявка принята. Координатор Estem свяжется с вами в течение 10 минут.',
+        submitError: 'Не удалось отправить заявку. Позвоните нам: +7 778 638 06 64 или напишите в WhatsApp.',
+      };
+
+  /* ---------- 1. UTM & Ad Click ID Persistence (Google / Yandex / Meta / 2GIS) ---------- */
+  const TRACK_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'yclid', 'fbclid'];
   try {
     const params = new URLSearchParams(window.location.search);
     const found = {};
     let hasAny = false;
-    UTM_KEYS.forEach((k) => { const v = params.get(k); if (v) { found[k] = v; hasAny = true; } });
+    TRACK_KEYS.forEach((k) => { const v = params.get(k); if (v) { found[k] = v; hasAny = true; } });
     if (hasAny) localStorage.setItem('estem_utm', JSON.stringify(found));
   } catch (_) {}
   function getUTMs() {
     try { return JSON.parse(localStorage.getItem('estem_utm') || '{}'); } catch (_) { return {}; }
   }
 
-  /* ---------- 2. Unified Analytics (GTM + YM + Phone/WA) ---------- */
+  /* ---------- 2. Unified Analytics (GTM dataLayer + Yandex Metrika) ---------- */
   function trackEvent(eventName, details = {}) {
+    const payload = { event: eventName, lang: IS_KK ? 'kk' : 'ru', ...details };
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: eventName, ...details });
+    window.dataLayer.push(payload);
     if (typeof window.ym === 'function') {
-      try { window.ym(ANALYTICS_YM_ID, 'reachGoal', eventName, details); } catch (_) {}
+      try { window.ym(ANALYTICS_YM_ID, 'reachGoal', eventName, payload); } catch (_) {}
     }
   }
   document.addEventListener('click', (e) => {
@@ -38,7 +110,7 @@
     else if (href.includes('wa.me/')) trackEvent('whatsapp_click', { location: link.dataset.track || 'site' });
   });
 
-  /* ---------- 3. Live Astana Open Status (Brandbook p.26: 10:00–20:00 daily) ---------- */
+  /* ---------- 3. Live Astana Open Status (10:00 - 20:00 daily) ---------- */
   const statusTextEl = document.getElementById('liveStatusText');
   const statusSubEl = document.getElementById('liveStatusSub');
   const statusDotEl = document.getElementById('liveStatusDot');
@@ -47,8 +119,8 @@
       const now = new Date();
       const astanaHour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Almaty', hour: '2-digit', hour12: false }).format(now));
       const isOpen = astanaHour >= 10 && astanaHour < 20;
-      statusTextEl.textContent = isOpen ? 'Сейчас открыто' : 'Принимаем заявки 24/7';
-      statusSubEl.textContent = isOpen ? 'сегодня до 20:00 · без выходных' : 'клиника откроется в 10:00';
+      statusTextEl.textContent = isOpen ? T.openNow : T.closedNow;
+      statusSubEl.textContent = isOpen ? T.openSub : T.closedSub;
       if (statusDotEl) statusDotEl.style.background = isOpen ? '#4ADE80' : '#A9D2D3';
     } catch (_) {}
   }
@@ -138,7 +210,7 @@
   mobileDrawer?.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) setDrawerOpen(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mobileDrawer && !mobileDrawer.hidden) setDrawerOpen(false); });
 
-  /* ---------- 8. Interactive Procedure & Price Tabs (Fave Clinic Pattern) ---------- */
+  /* ---------- 8. Interactive Procedure & Price Tabs ---------- */
   const procTabs = Array.from(document.querySelectorAll('.proc-tab'));
   const procPanels = Array.from(document.querySelectorAll('.proc-panel'));
 
@@ -153,6 +225,7 @@
     if (shouldScroll && window.innerWidth <= 1080) {
       tab.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     }
+    trackEvent('procedure_tab_select', { tab_id: tab.id, label: tab.textContent.trim() });
   }
 
   procTabs.forEach((tab, idx) => {
@@ -163,13 +236,12 @@
     });
   });
 
-  // Allow quick-tag pills, mega-menu, drawer & footer links to jump straight to a procedure tab
   document.querySelectorAll('[data-jump-tab]').forEach((link) => {
     link.addEventListener('click', () => {
       const targetTab = document.getElementById(link.dataset.jumpTab);
       if (targetTab) selectProcTab(targetTab);
-      if (typeof setMegaOpen === 'function') setMegaOpen(false);
-      if (mobileDrawer && !mobileDrawer.hidden && typeof setDrawerOpen === 'function') setDrawerOpen(false);
+      setMegaOpen(false);
+      if (mobileDrawer && !mobileDrawer.hidden) setDrawerOpen(false);
     });
   });
 
@@ -184,7 +256,7 @@
     extraDoctorCards.forEach((card) => { card.hidden = !show; });
     if (toggleAllDoctorsBtn) {
       toggleAllDoctorsBtn.setAttribute('aria-expanded', String(allDoctorsVisible));
-      toggleAllDoctorsBtn.textContent = allDoctorsVisible ? 'Свернуть список врачей ↑' : 'Показать всех 8 врачей ↓';
+      toggleAllDoctorsBtn.textContent = allDoctorsVisible ? T.doctorsCollapse : T.doctorsExpand;
     }
   }
 
@@ -200,7 +272,7 @@
   document.querySelectorAll('[data-show-all-doctors]').forEach((link) => {
     link.addEventListener('click', () => {
       setAllDoctorsVisible(true);
-      if (mobileDrawer && !mobileDrawer.hidden && typeof setDrawerOpen === 'function') setDrawerOpen(false);
+      if (mobileDrawer && !mobileDrawer.hidden) setDrawerOpen(false);
     });
   });
 
@@ -213,21 +285,6 @@
   const baDesc = document.getElementById('baDesc');
   const baTabs = Array.from(document.querySelectorAll('.ba-tab'));
 
-  const BA_CASES = [
-    {
-      before: '/img/hero/case1-before.webp',
-      after: '/img/hero/case1-after.webp',
-      title: 'Керамические виниры E-max · Закрытие промежутков',
-      desc: 'Полное восстановление эстетики передней группы зубов и естественной прозрачности эмали за 2 визита без боли и лишней обточки.',
-    },
-    {
-      before: '/img/hero/case2-before.webp',
-      after: '/img/hero/case2-after.webp',
-      title: 'Комплексное преображение улыбки · Bleach-эффект',
-      desc: 'Коррекция формы, цвета и выравнивание линии улыбки тонкими цельнокерамическими винирами со сроком службы до 25 лет.',
-    },
-  ];
-
   function setBaPos(val) {
     if (!baViewport || !baRange) return;
     const clamped = Math.max(8, Math.min(92, Number(val)));
@@ -238,7 +295,7 @@
 
   baTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      const item = BA_CASES[Number(tab.dataset.baCase || 0)];
+      const item = T.baCases[Number(tab.dataset.baCase || 0)];
       if (!item || !baBefore || !baAfter) return;
       baBefore.src = item.before;
       baAfter.src = item.after;
@@ -265,6 +322,9 @@
       const cat = btn.dataset.filter;
       filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       workCards.forEach((card) => { card.hidden = !(cat === 'all' || card.dataset.category === cat); });
+      if (window.innerWidth <= 1080) {
+        btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
     });
   });
 
@@ -287,7 +347,7 @@
     if (lightboxTitle) lightboxTitle.textContent = title;
     if (lightboxDesc) lightboxDesc.textContent = card.dataset.desc || '';
     if (lightboxCounter) lightboxCounter.textContent = `${activeLightboxIdx + 1} / ${visible.length}`;
-    if (lightboxBookBtn) lightboxBookBtn.dataset.context = `Кейс: ${title}`;
+    if (lightboxBookBtn) lightboxBookBtn.dataset.context = `${T.casePrefix}${title}`;
   }
 
   workCards.forEach((card) => {
@@ -295,6 +355,7 @@
       const visible = workCards.filter((c) => !c.hidden);
       renderLightbox(Math.max(0, visible.indexOf(card)));
       lightboxDialog?.showModal();
+      trackEvent('works_lightbox_open', { case_title: card.dataset.title || '' });
     });
   });
   document.getElementById('lightboxPrev')?.addEventListener('click', () => renderLightbox(activeLightboxIdx - 1));
@@ -311,7 +372,7 @@
   document.querySelectorAll('.video-facade, [data-open-video]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const embedUrl = btn.dataset.embed || btn.dataset.openVideo;
-      const title = btn.dataset.videoTitle || 'Видеоотзыв пациента Estem Clinic';
+      const title = btn.dataset.videoTitle || T.videoFallback;
       if (!embedUrl || !videoDialog || !videoContainer) return;
       if (videoDialogTitle) videoDialogTitle.textContent = title;
       videoContainer.innerHTML = '';
@@ -333,20 +394,18 @@
     if (!mapBox) return;
     const iframe = document.createElement('iframe');
     iframe.src = 'https://www.openstreetmap.org/export/embed.html?bbox=71.4545%2C51.1245%2C71.4685%2C51.1320&layer=mapnik&marker=51.128252%2C71.461367';
-    iframe.title = 'Карта проезда: Estem Dental Clinic, Астана, пр. Ракымжан Кошкарбаев, 2';
+    iframe.title = T.mapTitle;
     iframe.loading = 'lazy';
     iframe.referrerPolicy = 'no-referrer-when-downgrade';
     mapBox.innerHTML = '';
     mapBox.appendChild(iframe);
-    announce('Интерактивная карта клиники Estem загружена');
+    trackEvent('map_open', { provider: 'osm' });
   });
 
-  /* ---------- 14. Native <dialog> Close & Booking Modal ---------- */
-  document.querySelectorAll('[data-close-dialog]').forEach((btn) => {
-    btn.addEventListener('click', () => btn.closest('dialog')?.close());
-  });
+  /* ---------- 14. Native <dialog> Close + Booking Context ---------- */
   document.querySelectorAll('dialog.estem-dialog').forEach((dlg) => {
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.querySelectorAll('[data-close-dialog]').forEach((b) => b.addEventListener('click', () => dlg.close()));
   });
 
   const bookingDialog = document.getElementById('appointmentDialog');
@@ -361,11 +420,12 @@
       if (bookingContextTag && bookingServiceInput) {
         bookingContextTag.hidden = !ctx;
         bookingContextTag.textContent = ctx;
-        bookingServiceInput.value = ctx || 'Бесплатная консультация';
+        bookingServiceInput.value = ctx || T.defaultService;
       }
       const st = bookingDialog.querySelector('.form-status');
       if (st) st.hidden = true;
       bookingDialog.showModal();
+      trackEvent('booking_modal_open', { context: ctx || T.defaultService });
     });
   });
 
@@ -397,7 +457,7 @@
     input.addEventListener('blur', () => {
       if (!input.value.trim()) return;
       const ok = isPhoneValid(input.value);
-      input.setCustomValidity(ok ? '' : 'Введите номер полностью в формате +7 (7XX) XXX-XX-XX');
+      input.setCustomValidity(ok ? '' : T.phoneError);
       input.classList.toggle('is-invalid', !ok);
       input.setAttribute('aria-invalid', String(!ok));
     });
@@ -426,6 +486,7 @@
     if (quizNextBtn) quizNextBtn.hidden = isLast;
     if (quizSubmitBtn) quizSubmitBtn.hidden = !isLast;
     if (moveFocus) quizSteps[quizCurrent].querySelector('legend')?.focus();
+    if (quizCurrent > 0) trackEvent('quiz_step_progress', { step: quizCurrent + 1 });
   }
 
   quizSteps.forEach((step, idx) => {
@@ -439,7 +500,7 @@
   quizNextBtn?.addEventListener('click', () => {
     const active = quizSteps[quizCurrent];
     if (!active.querySelector('input[type="radio"]:checked')) {
-      announce('Выберите вариант ответа');
+      announce(T.quizPickOption);
       active.querySelector('input[type="radio"]')?.focus();
       return;
     }
@@ -454,7 +515,7 @@
       if (hp && hp.value.trim()) return;
       const tel = form.querySelector('input[type="tel"]');
       if (tel && !isPhoneValid(tel.value)) {
-        tel.setCustomValidity('Введите номер полностью в формате +7 (7XX) XXX-XX-XX');
+        tel.setCustomValidity(T.phoneError);
         tel.classList.add('is-invalid');
         tel.setAttribute('aria-invalid', 'true');
         tel.focus();
@@ -470,16 +531,16 @@
       const submitBtn = form.querySelector('button[type="submit"]');
       const statusBox = form.querySelector('.form-status');
       const orig = submitBtn ? submitBtn.textContent : '';
-      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Отправляем...'; }
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = T.sending; }
 
       const fd = new FormData(form);
       const payload = {
-        name: (fd.get('name') || '').toString().trim() || 'Заявка с сайта',
+        name: (fd.get('name') || '').toString().trim() || T.defaultLeadName,
         phone: (fd.get('phone') || '').toString().trim(),
-        source: form.dataset.source || 'Главная страница (v3)',
-        service: (fd.get('service') || 'Консультация').toString().trim(),
+        source: form.dataset.source || T.defaultFormSource,
+        service: (fd.get('service') || T.defaultService).toString().trim(),
         quiz_answers: [fd.get('q1'), fd.get('q2'), fd.get('q3'), fd.get('q4')].filter(Boolean).join(' | '),
-        lang: 'Русский (RU)',
+        lang: T.langLabel,
         page_url: window.location.href,
         ...getUTMs(),
       };
@@ -498,14 +559,14 @@
         trackEvent('lead_submit', { form_source: payload.source, service: payload.service });
         if (statusBox) {
           statusBox.className = 'form-status form-status--success';
-          statusBox.textContent = 'Спасибо! Заявка принята. Координатор Estem свяжется с вами в течение 10 минут.';
+          statusBox.textContent = T.submitSuccess;
           statusBox.hidden = false;
         }
         form.reset();
       } catch (_) {
         if (statusBox) {
           statusBox.className = 'form-status form-status--error';
-          statusBox.textContent = 'Не удалось отправить заявку. Позвоните нам: +7 778 638 06 64 или напишите в WhatsApp.';
+          statusBox.textContent = T.submitError;
           statusBox.hidden = false;
         }
       } finally {
