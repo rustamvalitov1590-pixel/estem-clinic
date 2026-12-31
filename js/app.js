@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Estem Dental Clinic — Interactive Script (v3.0 Brandbook Edition)
+   Estem Dental Clinic - Interactive Script (v3.0 Brandbook Edition)
    Adaptive Header, Live Astana Open Status, Procedure Tabs, Draggable BA,
    Quiz, Kinescope Facades, Lazy Map, Accessible Dialogs & amoCRM
    ========================================================================== */
