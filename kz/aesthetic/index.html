@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://estem.kz/img/hero/hero-editorial-desktop.webp">
   <link rel="preload" href="/fonts/tt-hoves-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/tt-hoves-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=4.0">
+  <link rel="stylesheet" href="/css/styles.css?v=4.1">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -234,25 +234,41 @@
     </div>
   </div>
   <main id="main-content" tabindex="-1">
-    <section class="sub-hero" aria-labelledby="sub-hero-heading">
-      <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="/kz/">Басты бет</a>
-          <span aria-hidden="true">/</span>
-          <a href="/kz/services/">Қызметтер</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Гигиена және ZOOM 4</span>
-        </nav>
+    <section class="hero hero--service" aria-labelledby="sub-hero-heading">
+      <div class="hero-backdrop">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/img/hero/srv-aesthetic-mobile.webp" type="image/webp">
+          <img src="/img/hero/srv-aesthetic-desktop.webp" alt="AirFlow гигиенасы және ZOOM 4 тіс ағарту | Estem" width="1600" height="900" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-        <div class="sub-hero-grid">
-          <div>
-            <span class="sub-hero-price-pill">Гигиена 15 000 ₸-ден · ZOOM 4 120 000 ₸</span>
-            <h1 id="sub-hero-heading">AirFlow гигиенасы <em>және ZOOM 4 тіс ағарту</em></h1>
-            <p class="sub-hero-lead">45 минут ішінде тіс тасы мен өңезді тазартып, эмальді нығайтамыз және 1 қабылдауда тісті 8 реңкке дейін қауіпсіз ағартамыз.</p>
-            <div class="sub-hero-facts">
-              <div class="sub-fact"><strong>45-60 мин</strong><span>1 қабылдауда нәтиже</span></div>
-              <div class="sub-fact"><strong>8 реңкке дейін</strong><span>ZOOM 4 ағарту</span></div>
-              <div class="sub-fact"><strong>Зиянсыз</strong><span>эмальді нығайту</span></div>
+      <div class="container hero-inner">
+        <div class="hero-top-meta">
+          <nav class="hero-bc-pill" aria-label="Breadcrumb">
+            <a href="/kz/">Басты бет</a>
+            <span class="bc-mid" aria-hidden="true">/</span>
+            <a class="bc-mid" href="/kz/services/">Қызметтер</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Гигиена және ZOOM 4</span>
+          </nav>
+          <a href="#prices" class="hero-price-badge">Гигиена 15 000 ₸-ден</a>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-copy">
+            <p class="hero-slogan">
+              <img src="/img/brand/clover-tiffany.webp" alt="" aria-hidden="true" width="360" height="360">
+              Гигиена және ZOOM 4 · Estem
+            </p>
+            <h1 id="sub-hero-heading" class="hero-title">
+              AirFlow гигиенасы<br><em>және ZOOM 4 тіс ағарту</em>
+            </h1>
+            <p class="hero-subtitle">45 минут ішінде тіс тасы мен өңезді тазартып, эмальді нығайтамыз және 1 қабылдауда тісті 8 реңкке дейін қауіпсіз ағартамыз.</p>
+            <div class="service-fact-pills">
+              <span class="service-fact-pill"><strong>45-60 мин</strong> 1 қабылдауда нәтиже</span>
+              <span class="service-fact-pill"><strong>8 реңкке дейін</strong> ZOOM 4 ағарту</span>
+              <span class="service-fact-pill"><strong>Зиянсыз</strong> эмальді нығайту</span>
             </div>
             <div class="hero-cta-row">
               <button type="button" class="btn btn--white btn--with-circle" data-open-booking data-context="Гигиена және ZOOM 4">
@@ -262,9 +278,12 @@
               <a href="#prices" class="btn btn--glass">Бағаларды көру</a>
             </div>
           </div>
-          <div class="sub-hero-visual">
-            <img src="/img/brand/clover-tiffany.webp" alt="" aria-hidden="true" class="proc-visual-clover" width="360" height="360">
-            <img src="/img/services/aesthetics_3d_icon.webp" alt="AirFlow гигиенасы және ZOOM 4 тіс ағарту" class="sub-art" width="560" height="455" fetchpriority="high">
+
+          <div class="hero-hotspots">
+            <a href="#prices" class="hotspot-pill">
+              <span class="hotspot-dot" aria-hidden="true"></span>
+              <span>Гигиена 15 000 ₸-ден · ZOOM 4 120 000 ₸ ↓</span>
+            </a>
           </div>
         </div>
       </div>
@@ -376,7 +395,7 @@
           </div>
           <a href="/kz/doctors/" class="btn btn--outline-dark btn--sm">Барлық 8 дәрігер ↗</a>
         </div>
-        <div class="team-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+        <div class="team-grid team-grid--cols-3">
           <article class="doctor-card" data-spec="aesthetic,therapy">
             <div class="doctor-photo-wrap"><img src="/img/doctors/doctor_meruert.webp" alt="Мұсаева Меруерт Жұмаханқызы" width="624" height="900" loading="lazy"></div>
             <div class="doctor-body">
@@ -564,6 +583,6 @@
     <button type="button" class="btn btn--tiffany btn--sm" id="cookieAcceptBtn">Түсінікті</button>
   </div>
 
-  <script defer src="/js/app.js?v=4.0"></script>
+  <script defer src="/js/app.js?v=4.1"></script>
 </body>
 </html>

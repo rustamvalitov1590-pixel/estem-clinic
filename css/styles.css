@@ -2268,3 +2268,128 @@ dialog.estem-dialog::backdrop { background: rgba(23, 37, 53, 0.72); backdrop-fil
   .about-stats { grid-auto-columns: 68vw; }
   .indication-card, .step-card, .catalog-card, .about-stat-card { scroll-snap-align: start; }
 }
+
+/* ==========================================================================
+   13. FULL-BLEED EDITORIAL SERVICE HERO & RESPONSIVE SERVICE DOCTOR GRID
+   ========================================================================== */
+.hero--service {
+  min-height: min(94svh, 860px);
+}
+
+.hero-bc-pill {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: var(--r-pill);
+  background: rgba(23, 37, 53, 0.48);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.78);
+}
+.hero-bc-pill a { color: rgba(255, 255, 255, 0.85); transition: color 0.2s; }
+.hero-bc-pill a:hover { color: var(--estem-tiffany); }
+.hero-bc-pill span[aria-current="page"] { color: var(--estem-tiffany); font-weight: 500; }
+
+.hero-price-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: var(--r-pill);
+  background: rgba(23, 37, 53, 0.56);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(169, 210, 211, 0.42);
+  color: var(--estem-white);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.hero-price-badge::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--estem-tiffany);
+  flex-shrink: 0;
+}
+
+.service-fact-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-end: 22px;
+}
+.service-fact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  background: rgba(23, 37, 53, 0.52);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.9);
+}
+.service-fact-pill strong {
+  color: var(--estem-tiffany);
+  font-weight: 500;
+}
+
+/* Desktop-only column counts for service doctor subsets (NEVER overrides mobile swipe rail!) */
+@media (min-width: 1081px) {
+  .team-grid--cols-2 { grid-template-columns: repeat(2, minmax(0, 340px)); }
+  .team-grid--cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .hero--service {
+    min-height: 100svh;
+    max-height: 860px;
+  }
+  .hero-bc-pill {
+    flex-wrap: nowrap;
+    padding: 6px 11px;
+    font-size: 0.7rem;
+    max-width: 50%;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .hero-bc-pill span[aria-current="page"] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hero-bc-pill .bc-mid { display: none; }
+  .hero-price-badge {
+    padding: 6px 11px;
+    font-size: 0.7rem;
+  }
+  .service-fact-pills {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-block-end: 14px;
+    gap: 6px;
+  }
+  .service-fact-pills::-webkit-scrollbar { display: none; }
+  .service-fact-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 6px 11px;
+    font-size: 0.74rem;
+  }
+  /* Guarantee crisp 74vw swipe cards on service doctor rails (no squishing!) */
+  .team-grid.team-grid--cols-2,
+  .team-grid.team-grid--cols-3 {
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: 76vw;
+  }
+}

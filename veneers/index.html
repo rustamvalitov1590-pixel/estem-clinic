@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://estem.kz/img/hero/hero-editorial-desktop.webp">
   <link rel="preload" href="/fonts/tt-hoves-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/tt-hoves-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=4.0">
+  <link rel="stylesheet" href="/css/styles.css?v=4.1">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -234,25 +234,41 @@
     </div>
   </div>
   <main id="main-content" tabindex="-1">
-    <section class="sub-hero" aria-labelledby="sub-hero-heading">
-      <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="/">Главная</a>
-          <span aria-hidden="true">/</span>
-          <a href="/services/">Услуги</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Виниры и виниринг</span>
-        </nav>
+    <section class="hero hero--service" aria-labelledby="sub-hero-heading">
+      <div class="hero-backdrop">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/img/hero/srv-veneers-mobile.webp" type="image/webp">
+          <img src="/img/hero/srv-veneers-desktop.webp" alt="Виниры и виниринг в Астане | Estem" width="1600" height="900" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-        <div class="sub-hero-grid">
-          <div>
-            <span class="sub-hero-price-pill">Композитные от 39 000 ₸ · E-max 150 000 ₸</span>
-            <h1 id="sub-hero-heading">Виниры и виниринг <em>в Астане</em></h1>
-            <p class="sub-hero-lead">Естественная форма и прозрачность эмали без лишней обточки. Вы видите и примеряете будущую улыбку еще до фиксации.</p>
-            <div class="sub-hero-facts">
-              <div class="sub-fact"><strong>до 25 лет</strong><span>срок службы E-max</span></div>
-              <div class="sub-fact"><strong>2-3 визита</strong><span>до готовой улыбки</span></div>
-              <div class="sub-fact"><strong>0% до 24 мес</strong><span>рассрочка без переплат</span></div>
+      <div class="container hero-inner">
+        <div class="hero-top-meta">
+          <nav class="hero-bc-pill" aria-label="Breadcrumb">
+            <a href="/">Главная</a>
+            <span class="bc-mid" aria-hidden="true">/</span>
+            <a class="bc-mid" href="/services/">Услуги</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Виниры и виниринг</span>
+          </nav>
+          <a href="#prices" class="hero-price-badge">Композитные от 39 000 ₸</a>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-copy">
+            <p class="hero-slogan">
+              <img src="/img/brand/clover-tiffany.webp" alt="" aria-hidden="true" width="360" height="360">
+              Виниры и виниринг · Estem
+            </p>
+            <h1 id="sub-hero-heading" class="hero-title">
+              Виниры и виниринг<br><em>в Астане</em>
+            </h1>
+            <p class="hero-subtitle">Естественная форма и прозрачность эмали без лишней обточки. Вы видите и примеряете будущую улыбку еще до фиксации.</p>
+            <div class="service-fact-pills">
+              <span class="service-fact-pill"><strong>до 25 лет</strong> срок службы E-max</span>
+              <span class="service-fact-pill"><strong>2-3 визита</strong> до готовой улыбки</span>
+              <span class="service-fact-pill"><strong>0% до 24 мес</strong> рассрочка без переплат</span>
             </div>
             <div class="hero-cta-row">
               <button type="button" class="btn btn--white btn--with-circle" data-open-booking data-context="Виниры и виниринг">
@@ -262,9 +278,12 @@
               <a href="#prices" class="btn btn--glass">Смотреть цены</a>
             </div>
           </div>
-          <div class="sub-hero-visual">
-            <img src="/img/brand/clover-tiffany.webp" alt="" aria-hidden="true" class="proc-visual-clover" width="360" height="360">
-            <img src="/img/veneering/veneers_3d_icon.webp" alt="Виниры и виниринг в Астане" class="sub-art" width="560" height="297" fetchpriority="high">
+
+          <div class="hero-hotspots">
+            <a href="#prices" class="hotspot-pill">
+              <span class="hotspot-dot" aria-hidden="true"></span>
+              <span>Композитные от 39 000 ₸ · E-max 150 000 ₸ ↓</span>
+            </a>
           </div>
         </div>
       </div>
@@ -377,7 +396,7 @@
           </div>
           <a href="/doctors/" class="btn btn--outline-dark btn--sm">Все 8 врачей клиники ↗</a>
         </div>
-        <div class="team-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr));">
+        <div class="team-grid team-grid--cols-3">
           <article class="doctor-card" data-spec="veneers,orthopedics">
             <div class="doctor-photo-wrap"><img src="/img/doctors/doctor_dauren.webp" alt="Сағытжан Нұрлықыз Кенжебаевна" width="900" height="847" loading="lazy"></div>
             <div class="doctor-body">
@@ -565,6 +584,6 @@
     <button type="button" class="btn btn--tiffany btn--sm" id="cookieAcceptBtn">Понятно</button>
   </div>
 
-  <script defer src="/js/app.js?v=4.0"></script>
+  <script defer src="/js/app.js?v=4.1"></script>
 </body>
 </html>

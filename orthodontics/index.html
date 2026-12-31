@@ -27,7 +27,7 @@
   <meta name="twitter:image" content="https://estem.kz/img/hero/hero-editorial-desktop.webp">
   <link rel="preload" href="/fonts/tt-hoves-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/tt-hoves-500.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/styles.css?v=4.0">
+  <link rel="stylesheet" href="/css/styles.css?v=4.1">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -234,25 +234,41 @@
     </div>
   </div>
   <main id="main-content" tabindex="-1">
-    <section class="sub-hero" aria-labelledby="sub-hero-heading">
-      <div class="container">
-        <nav class="breadcrumbs" aria-label="Breadcrumb">
-          <a href="/">Главная</a>
-          <span aria-hidden="true">/</span>
-          <a href="/services/">Услуги</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Ортодонтия</span>
-        </nav>
+    <section class="hero hero--service" aria-labelledby="sub-hero-heading">
+      <div class="hero-backdrop">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/img/hero/srv-orthodontics-mobile.webp" type="image/webp">
+          <img src="/img/hero/srv-orthodontics-desktop.webp" alt="Ортодонтия: брекеты и элайнеры в Астане | Estem" width="1600" height="900" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
 
-        <div class="sub-hero-grid">
-          <div>
-            <span class="sub-hero-price-pill">Брекеты от 50 000 ₸ · Элайнеры от 650 000 ₸</span>
-            <h1 id="sub-hero-heading">Ортодонтия: брекеты <em>и элайнеры в Астане</em></h1>
-            <p class="sub-hero-lead">Исправляем прикус детям, подросткам и взрослым с учетом работы сустава ВНЧС. Диагностика в подарок при старте лечения и рассрочка 0%.</p>
-            <div class="sub-hero-facts">
-              <div class="sub-fact"><strong>от 50 000 ₸</strong><span>старт на брекетах</span></div>
-              <div class="sub-fact"><strong>0% до 24 мес</strong><span>удобная рассрочка</span></div>
-              <div class="sub-fact"><strong>ВНЧС-контроль</strong><span>ортодонт-гнатолог</span></div>
+      <div class="container hero-inner">
+        <div class="hero-top-meta">
+          <nav class="hero-bc-pill" aria-label="Breadcrumb">
+            <a href="/">Главная</a>
+            <span class="bc-mid" aria-hidden="true">/</span>
+            <a class="bc-mid" href="/services/">Услуги</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Ортодонтия</span>
+          </nav>
+          <a href="#prices" class="hero-price-badge">Брекеты от 50 000 ₸</a>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-copy">
+            <p class="hero-slogan">
+              <img src="/img/brand/clover-tiffany.webp" alt="" aria-hidden="true" width="360" height="360">
+              Ортодонтия · Estem
+            </p>
+            <h1 id="sub-hero-heading" class="hero-title">
+              Ортодонтия: брекеты<br><em>и элайнеры в Астане</em>
+            </h1>
+            <p class="hero-subtitle">Исправляем прикус детям, подросткам и взрослым с учетом работы сустава ВНЧС. Диагностика в подарок при старте лечения и рассрочка 0%.</p>
+            <div class="service-fact-pills">
+              <span class="service-fact-pill"><strong>от 50 000 ₸</strong> старт на брекетах</span>
+              <span class="service-fact-pill"><strong>0% до 24 мес</strong> удобная рассрочка</span>
+              <span class="service-fact-pill"><strong>ВНЧС-контроль</strong> ортодонт-гнатолог</span>
             </div>
             <div class="hero-cta-row">
               <button type="button" class="btn btn--white btn--with-circle" data-open-booking data-context="Ортодонтия">
@@ -262,9 +278,12 @@
               <a href="#prices" class="btn btn--glass">Смотреть цены</a>
             </div>
           </div>
-          <div class="sub-hero-visual">
-            <img src="/img/brand/clover-tiffany.webp" alt="" aria-hidden="true" class="proc-visual-clover" width="360" height="360">
-            <img src="/img/services/braces_3d_icon.webp" alt="Ортодонтия: брекеты и элайнеры в Астане" class="sub-art" width="560" height="454" fetchpriority="high">
+
+          <div class="hero-hotspots">
+            <a href="#prices" class="hotspot-pill">
+              <span class="hotspot-dot" aria-hidden="true"></span>
+              <span>Брекеты от 50 000 ₸ · Элайнеры от 650 000 ₸ ↓</span>
+            </a>
           </div>
         </div>
       </div>
@@ -378,7 +397,7 @@
           </div>
           <a href="/doctors/" class="btn btn--outline-dark btn--sm">Все 8 врачей клиники ↗</a>
         </div>
-        <div class="team-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
+        <div class="team-grid team-grid--cols-2">
           <article class="doctor-card" data-spec="orthodontics,gnathology">
             <div class="doctor-photo-wrap"><img src="/img/doctors/doctor_ayaulym.webp" alt="Калджанова Аяулым Ибадуллаевна" width="682" height="899" loading="lazy"></div>
             <div class="doctor-body">
@@ -557,6 +576,6 @@
     <button type="button" class="btn btn--tiffany btn--sm" id="cookieAcceptBtn">Понятно</button>
   </div>
 
-  <script defer src="/js/app.js?v=4.0"></script>
+  <script defer src="/js/app.js?v=4.1"></script>
 </body>
 </html>
