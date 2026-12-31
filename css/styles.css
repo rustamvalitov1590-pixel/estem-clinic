@@ -2004,3 +2004,267 @@ dialog.estem-dialog::backdrop { background: rgba(23, 37, 53, 0.72); backdrop-fil
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* ==========================================================================
+   12. INNER PAGES (Service Landings, Price Catalog, Doctors, About, Contacts)
+   ========================================================================== */
+.sub-hero {
+  position: relative;
+  background: radial-gradient(circle at 84% 18%, rgba(169, 210, 211, 0.16) 0%, transparent 46%), var(--estem-navy);
+  color: var(--estem-white);
+  padding-top: calc(var(--header-h) + clamp(24px, 4vw, 48px));
+  padding-bottom: clamp(44px, 6vw, 76px);
+  overflow-x: clip;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.65);
+  margin-block-end: 20px;
+}
+.breadcrumbs a { color: rgba(255, 255, 255, 0.78); transition: color 0.2s; }
+.breadcrumbs a:hover { color: var(--estem-tiffany); }
+.breadcrumbs span[aria-current="page"] { color: var(--estem-tiffany); font-weight: 500; }
+
+.sub-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 4.5vw, 60px);
+  align-items: center;
+}
+
+.sub-hero-price-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: rgba(169, 210, 211, 0.16);
+  border: 1px solid rgba(169, 210, 211, 0.36);
+  color: var(--estem-tiffany);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  margin-block-end: 16px;
+}
+
+.sub-hero h1 {
+  font-size: clamp(2.05rem, 4.2vw, 3.45rem);
+  font-weight: 500;
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  margin-block-end: 16px;
+}
+.sub-hero h1 em { font-style: normal; color: var(--estem-tiffany); }
+
+.sub-hero-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.55;
+  color: var(--ink-on-dark-muted);
+  max-width: 52ch;
+  margin-block-end: 24px;
+}
+
+.sub-hero-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-block-end: 28px;
+}
+
+.sub-fact {
+  padding: 14px 16px;
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.sub-fact strong { display: block; font-size: 1.05rem; font-weight: 500; color: var(--estem-tiffany); margin-bottom: 2px; }
+.sub-fact span { font-size: var(--fs-xs); color: var(--ink-on-dark-muted); }
+
+.sub-hero-visual {
+  position: relative;
+  border-radius: var(--r-lg);
+  background: var(--estem-navy-card);
+  border: 1px solid var(--line-dark);
+  aspect-ratio: 4 / 3.3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  overflow: hidden;
+}
+.sub-hero-visual img.sub-art {
+  position: relative;
+  z-index: 2;
+  max-width: 82%;
+  max-height: 82%;
+  object-fit: contain;
+}
+.sub-hero-visual img.sub-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+/* Indications & Treatment Steps */
+.indications-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.indication-card {
+  padding: 24px;
+  border-radius: var(--r-md);
+  background: var(--estem-white);
+  border: 1px solid var(--line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.indication-card h3 { font-size: 1.08rem; font-weight: 500; color: var(--estem-navy); }
+.indication-card p { font-size: var(--fs-sm); color: var(--ink-secondary); line-height: 1.55; }
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.step-card {
+  padding: 24px;
+  border-radius: var(--r-md);
+  background: var(--estem-cream);
+  border: 1px solid var(--line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.step-num { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; color: var(--estem-tiffany-deep); }
+.step-card h3 { font-size: 1.08rem; font-weight: 500; }
+.step-card p { font-size: var(--fs-sm); color: var(--ink-secondary); line-height: 1.52; }
+
+/* Grouped Price Sheet Card */
+.price-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.price-sheet-card {
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: var(--r-lg);
+  background: var(--estem-white);
+  border: 1px solid var(--line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.price-sheet-card--full { grid-column: 1 / -1; }
+.price-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.price-sheet-head h3 { font-size: 1.25rem; font-weight: 500; }
+.price-sheet-note { font-size: var(--fs-xs); color: var(--ink-muted); }
+
+/* Services Catalog Hub Grid */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.catalog-card {
+  padding: 24px;
+  border-radius: var(--r-md);
+  background: var(--estem-white);
+  border: 1px solid var(--line-light);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.25s var(--ease), border-color 0.25s;
+}
+.catalog-card:hover { transform: translateY(-4px); border-color: var(--estem-navy); }
+.catalog-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.catalog-card-top img { width: 64px; height: 64px; object-fit: contain; }
+.catalog-price-tag {
+  padding: 5px 12px; border-radius: var(--r-pill);
+  background: var(--estem-tiffany-tint); color: var(--estem-tiffany-deep);
+  font-size: var(--fs-xs); font-weight: 600; white-space: nowrap;
+}
+.catalog-card h3 { font-size: 1.22rem; font-weight: 500; }
+.catalog-card p { font-size: var(--fs-sm); color: var(--ink-secondary); line-height: 1.55; margin-bottom: auto; }
+.catalog-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line-light); font-size: var(--fs-sm); font-weight: 500; color: var(--estem-navy); }
+
+/* Doctors Full Page Filter */
+.doctor-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-block-end: 24px; }
+.doctor-filter-btn {
+  min-height: 40px; padding: 0 18px; border-radius: var(--r-pill);
+  font-size: var(--fs-sm); font-weight: 500;
+  background: var(--estem-white); border: 1px solid var(--line-light); color: var(--estem-navy);
+}
+.doctor-filter-btn[aria-pressed="true"], .doctor-filter-btn:hover {
+  background: var(--estem-navy); border-color: var(--estem-navy); color: var(--estem-white);
+}
+
+/* About Stats & Legal Requisites */
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.about-stat-card {
+  padding: 24px;
+  border-radius: var(--r-md);
+  background: var(--estem-white);
+  border: 1px solid var(--line-light);
+}
+.about-stat-num { display: block; font-size: clamp(1.9rem, 3vw, 2.5rem); font-weight: 500; color: var(--estem-tiffany-deep); line-height: 1.1; margin-bottom: 6px; }
+.about-stat-card p { font-size: var(--fs-sm); color: var(--ink-secondary); }
+
+.legal-box {
+  padding: clamp(22px, 3.5vw, 36px);
+  border-radius: var(--r-lg);
+  background: var(--estem-white);
+  border: 1px solid var(--line-light);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 32px;
+}
+.legal-row strong { display: block; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--estem-tiffany-deep); margin-bottom: 4px; }
+.legal-row span, .legal-row a { font-size: 0.96rem; color: var(--estem-navy); }
+
+@media (max-width: 1080px) {
+  .sub-hero-grid, .price-sheet-grid, .legal-box { grid-template-columns: 1fr; }
+  .indications-grid, .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps-grid, .about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .doctor-filters {
+    flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 12px;
+  }
+  .doctor-filters::-webkit-scrollbar { display: none; }
+  .doctor-filter-btn { flex: 0 0 auto; white-space: nowrap; }
+}
+
+@media (max-width: 640px) {
+  .sub-hero-facts { grid-template-columns: 1fr; }
+  .sub-hero-visual { aspect-ratio: 16 / 10; padding: 18px; }
+  .indications-grid, .steps-grid, .catalog-grid, .about-stats {
+    display: grid; grid-auto-flow: column; grid-template-columns: none;
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding: 4px var(--gutter) 14px;
+    scroll-padding-inline: var(--gutter); gap: 12px;
+  }
+  .indications-grid::-webkit-scrollbar, .steps-grid::-webkit-scrollbar,
+  .catalog-grid::-webkit-scrollbar, .about-stats::-webkit-scrollbar { display: none; }
+  .indications-grid, .steps-grid { grid-auto-columns: 78vw; }
+  .catalog-grid { grid-auto-columns: 82vw; }
+  .about-stats { grid-auto-columns: 68vw; }
+  .indication-card, .step-card, .catalog-card, .about-stat-card { scroll-snap-align: start; }
+}

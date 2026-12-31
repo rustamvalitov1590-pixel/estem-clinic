@@ -276,6 +276,25 @@
     });
   });
 
+  // Specialty filters on /doctors/ and /kz/doctors/
+  const docFilterBtns = Array.from(document.querySelectorAll('.doctor-filter-btn'));
+  const docFilterCards = Array.from(document.querySelectorAll('.doctors-full-grid .doctor-card'));
+  if (docFilterBtns.length && docFilterCards.length) {
+    docFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const spec = btn.dataset.docFilter || 'all';
+        docFilterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        docFilterCards.forEach((card) => {
+          const specs = (card.dataset.spec || '').split(',');
+          card.hidden = !(spec === 'all' || specs.includes(spec));
+        });
+        if (window.innerWidth <= 1080) {
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+      });
+    });
+  }
+
   /* ---------- 9. Interactive Draggable Before/After Spotlight ---------- */
   const baViewport = document.getElementById('baViewport');
   const baRange = document.getElementById('baRange');

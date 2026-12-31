@@ -1,39 +1,185 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": false,
-  "trailingSlash": false,
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kz/index.html",
+      "destination": "/kz/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services.html",
+      "destination": "/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kz/services.html",
+      "destination": "/kz/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/doctors.html",
+      "destination": "/doctors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kz/doctors.html",
+      "destination": "/kz/doctors/",
+      "statusCode": 301
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kz/about.html",
+      "destination": "/kz/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contacts.html",
+      "destination": "/contacts/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kz/contacts.html",
+      "destination": "/kz/contacts/",
+      "statusCode": 301
+    },
+    {
+      "source": "/veneering/veneering.html",
+      "destination": "/veneers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kz/veneering/veneering.html",
+      "destination": "/kz/veneers/",
+      "statusCode": 301
+    },
+    {
+      "source": "/implants/implants.html",
+      "destination": "/implants/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kz/implants/implants.html",
+      "destination": "/kz/implants/",
+      "statusCode": 301
+    },
+    {
+      "source": "/orthodontics/orthodontics.html",
+      "destination": "/orthodontics/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kz/orthodontics/orthodontics.html",
+      "destination": "/kz/orthodontics/",
+      "statusCode": 301
+    },
+    {
+      "source": "/therapy/therapy.html",
+      "destination": "/therapy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kz/therapy/therapy.html",
+      "destination": "/kz/therapy/",
+      "statusCode": 301
+    },
+    {
+      "source": "/orthopedics/orthopedics.html",
+      "destination": "/orthopedics/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kz/orthopedics/orthopedics.html",
+      "destination": "/kz/orthopedics/",
+      "statusCode": 301
+    },
+    {
+      "source": "/gnathology/gnathology.html",
+      "destination": "/gnathology/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kz/gnathology/gnathology.html",
+      "destination": "/kz/gnathology/",
+      "statusCode": 301
+    },
+    {
+      "source": "/aesthetic/aesthetic.html",
+      "destination": "/aesthetic/",
+      "statusCode": 301
+    },
+    {
+      "source": "/kz/aesthetic/aesthetic.html",
+      "destination": "/kz/aesthetic/",
+      "statusCode": 301
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
       ]
     },
     {
       "source": "/fonts/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/img/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, stale-while-revalidate=86400"
+        }
       ]
     },
     {
       "source": "/css/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     },
     {
       "source": "/js/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
       ]
     }
   ]

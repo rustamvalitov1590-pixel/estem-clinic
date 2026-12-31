@@ -16,27 +16,185 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://estem.kz/services/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/services/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/services/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/services/" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/kz/services/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/services/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/services/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/services/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/veneers/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/veneers/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/veneers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/veneers/" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/kz/veneers/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/veneers/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/veneers/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/veneers/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/implants/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/implants/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/implants/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/implants/" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/kz/implants/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/implants/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/implants/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/implants/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/orthodontics/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/orthodontics/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/orthodontics/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/orthodontics/" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/kz/orthodontics/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/orthodontics/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/orthodontics/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/orthodontics/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/therapy/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/therapy/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/therapy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/therapy/" />
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/kz/therapy/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/therapy/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/therapy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/therapy/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/orthopedics/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/orthopedics/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/orthopedics/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/orthopedics/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/kz/orthopedics/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/orthopedics/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/orthopedics/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/orthopedics/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/gnathology/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/gnathology/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/gnathology/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/gnathology/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/kz/gnathology/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/gnathology/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/gnathology/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/gnathology/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/aesthetic/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/aesthetic/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/aesthetic/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/aesthetic/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/kz/aesthetic/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/aesthetic/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/aesthetic/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/aesthetic/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/doctors/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/doctors/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/doctors/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/doctors/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/kz/doctors/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/doctors/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/doctors/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/doctors/" />
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/about/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/about/" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/kz/about/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/about/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/about/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/about/" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/contacts/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/contacts/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/contacts/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/contacts/" />
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://estem.kz/kz/contacts/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/contacts/" />
+    <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/contacts/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/contacts/" />
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://estem.kz/privacy-policy.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/privacy-policy.html" />
     <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/privacy-policy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/privacy-policy.html" />
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://estem.kz/kz/privacy-policy.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/privacy-policy.html" />
     <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/privacy-policy.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/privacy-policy.html" />
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://estem.kz/public-offer.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/public-offer.html" />
     <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/public-offer.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/public-offer.html" />
     <priority>0.3</priority>
   </url>
   <url>
     <loc>https://estem.kz/kz/public-offer.html</loc>
     <xhtml:link rel="alternate" hreflang="ru" href="https://estem.kz/public-offer.html" />
     <xhtml:link rel="alternate" hreflang="kk" href="https://estem.kz/kz/public-offer.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://estem.kz/public-offer.html" />
     <priority>0.3</priority>
   </url>
 </urlset>
